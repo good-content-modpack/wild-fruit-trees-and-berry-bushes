@@ -220,6 +220,7 @@ public final class WildBushGameTests {
         }
         var absent = new WildBushField().place(new net.minecraft.world.level.levelgen.feature.FeaturePlaceContext<>(java.util.Optional.empty(), level, level.getChunkSource().getGenerator(), net.minecraft.util.RandomSource.create(1), origin, new WildBushField.Config("missing_mod:absent_bush")));
         h.assertTrue(!absent, "Optional absent bush was not safe");
+        ForageGameChecks.fields(h, region, origin);
         h.succeed();
     }
 }

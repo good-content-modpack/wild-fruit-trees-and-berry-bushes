@@ -128,6 +128,12 @@ val syncGameTestStructures by tasks.registering(Copy::class) {
 }
 val prepareGameTestFiles by tasks.registering(Copy::class) {
     from("src/gametest/fixture")
+    // Optional pack-owned flat tree rules, never bundled in the mod.
+    providers.gradleProperty("overworldFruitRules").orNull?.let { path ->
+        val rules = project.file(path)
+        require(rules.isFile && rules.name == "overworld.json") { "Missing Overworld fruit rules: $rules" }
+        from(rules) { into("trees/minecraft/world_gen") }
+    }
     into(nativeAttempt)
 }
 val resetGameTestWorld by tasks.registering {

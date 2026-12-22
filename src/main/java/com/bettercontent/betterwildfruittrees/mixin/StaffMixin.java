@@ -20,7 +20,7 @@ public abstract class StaffMixin {
         var state = context.getLevel().getBlockState(pos);
         // Match the native staff's foliage/replacement targeting before checking its source.
         if (state.canBeReplaced() || state.is(com.ferreusveritas.dynamictrees.data.DTBlockTags.FOLIAGE)) pos = pos.below();
-        if (WildFruitPolicy.protectsSpecies(species.getRegistryName().toString())
+        if (WildFruitPolicy.fixedTree(species.getRegistryName().toString())
             || LoadedTreeLookup.isProtected(context.getLevel(), pos))
             cir.setReturnValue(InteractionResult.FAIL);
     }

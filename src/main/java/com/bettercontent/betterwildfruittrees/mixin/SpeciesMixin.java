@@ -40,24 +40,26 @@ public abstract class SpeciesMixin {
         if (wildFruit$protected() || com.bettercontent.betterwildfruittrees.compat.RootLedger.inherited(level, pos, wildFruit$id()))
             cir.setReturnValue(cir.getReturnValue() * WildFruitPolicy.SOIL_LONGEVITY_MULTIPLIER);
     }
+    @Unique private boolean wildFruit$fixed() { return WildFruitPolicy.fixedTree(wildFruit$id()); }
+
     @Inject(method = {"shouldDropSeeds", "isTransformable"}, at = @At("HEAD"), cancellable = true)
     private void wildFruit$noPropagation(CallbackInfoReturnable<Boolean> cir) {
-        if (wildFruit$protected()) cir.setReturnValue(false);
+        if (wildFruit$fixed()) cir.setReturnValue(false);
     }
     @Inject(method = "plantSapling", at = @At("HEAD"), cancellable = true)
     private void wildFruit$noPlanting(LevelAccessor level, BlockPos pos, boolean override, CallbackInfoReturnable<Boolean> cir) {
-        if (wildFruit$protected()) cir.setReturnValue(false);
+        if (wildFruit$fixed()) cir.setReturnValue(false);
     }
     @Inject(method = "transitionToTree(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Z", at = @At("HEAD"), cancellable = true)
     private void wildFruit$noExistingSaplingGrowth(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (wildFruit$protected()) cir.setReturnValue(false);
+        if (wildFruit$fixed()) cir.setReturnValue(false);
     }
     @Inject(method = "getVoluntaryDrops", at = @At("HEAD"), cancellable = true)
     private void wildFruit$noVoluntarySeeds(Level level, BlockPos pos, int fertility, CallbackInfoReturnable<List<ItemStack>> cir) {
-        if (wildFruit$protected()) cir.setReturnValue(List.of());
+        if (wildFruit$fixed()) cir.setReturnValue(List.of());
     }
     @Inject(method = "getPrimitiveSaplingRecipes", at = @At("HEAD"), cancellable = true)
     private void wildFruit$noConversions(CallbackInfoReturnable<Set<SeedSaplingRecipe>> cir) {
-        if (wildFruit$protected()) cir.setReturnValue(Set.of());
+        if (wildFruit$fixed()) cir.setReturnValue(Set.of());
     }
 }

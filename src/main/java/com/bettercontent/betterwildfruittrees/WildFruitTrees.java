@@ -27,29 +27,35 @@ public final class WildFruitTrees {
         com.bettercontent.betterwildfruittrees.compat.LedgerNetwork.initialize();
         MODIFIERS.register(FMLJavaModLoadingContext.get().getModEventBus());
         WildBushField.FEATURES.register(FMLJavaModLoadingContext.get().getModEventBus());
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(
+            (net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(ForagePlant::bind));
         MinecraftForge.EVENT_BUS.register(this);
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
         String held = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem()).toString();
-        if (java.util.Set.of("minecraft:sweet_berries", "regions_unexplored:salmonberry", "fruitsdelight:blueberry", "fruitsdelight:cranberry", "ars_nouveau:sourceberry_bush", "ars_nouveau:sourceberry").contains(held)
-            && event.getLevel().getBlockState(event.getPos()).getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock) {
-            event.setCancellationResult(InteractionResult.FAIL);
-            event.setCanceled(true);
-            return;
-        }
-        // Dual-purpose foods remain edible/usable in cooking. Only their pot interaction is rejected here;
-        // native seed/species and block-placement hooks reject their actual planting routes.
-        if (WildFruitPolicy.blockedPlantItem(held) || WildFruitPolicy.ediblePropagule(held)
-                && event.getLevel().getBlockState(event.getPos()).getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock) {
+        var target = event.getLevel().getBlockState(event.getPos());
+        // Deep Void plants from either hand via its own event, not BlockItem.place.
+        boolean lichen = event.getFace() == net.minecraft.core.Direction.UP
+            && "the_deep_void:desolate_soil".equals(ForgeRegistries.BLOCKS.getKey(target.getBlock()).toString())
+            && event.getEntity().isHolding(stack -> "the_deep_void:grimberry".equals(ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));
+        boolean pot = target.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock;
+        if (lichen || WildFruitPolicy.blockedPlantItem(held) || pot && (WildFruitPolicy.ediblePropagule(held)
+                || event.getItemStack().getItem() instanceof net.minecraft.world.item.BlockItem plant && WildBushes.fixedPlant(plant.getBlock().defaultBlockState())
+                || java.util.Set.of("fruitsdelight:blueberry", "fruitsdelight:cranberry", "ars_nouveau:sourceberry",
+                    "the_deep_void:grimberry", "aether:blue_berry", "farmersrespite:coffee_beans").contains(held))) {
             event.setCancellationResult(InteractionResult.FAIL);
             event.setCanceled(true);
         }
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (WildBushes.isBush(event.getPlacedBlock()) || WildFruitPolicy.blockedPlantBlock(ForgeRegistries.BLOCKS.getKey(event.getPlacedBlock().getBlock()).toString()))
+        if (WildBushes.fixedPlant(event.getPlacedBlock()) || WildFruitPolicy.blockedPlantBlock(ForgeRegistries.BLOCKS.getKey(event.getPlacedBlock().getBlock()).toString()))
             event.setCanceled(true);
+    }
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onBonemeal(net.minecraftforge.event.entity.player.BonemealEvent event) {
+        if (ForagePlant.of(event.getBlock()) != null) event.setCanceled(true);
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void onSaplingGrowth(SaplingGrowTreeEvent event) {

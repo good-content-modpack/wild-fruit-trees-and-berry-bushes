@@ -82,7 +82,7 @@ public final class LoadedTreeLookup {
     }
     private static boolean protectedIdentity(Level level, BlockPos root, Species species) {
         String id = species.getRegistryName().toString();
-        return WildFruitPolicy.protectsSpecies(id)
+        return WildFruitPolicy.fixedTree(id)
             || com.bettercontent.betterwildfruittrees.compat.RootLedger.inherited(level, root, id);
     }
 }

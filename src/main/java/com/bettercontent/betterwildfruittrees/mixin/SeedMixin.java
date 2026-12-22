@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = Seed.class, remap = false)
 public abstract class SeedMixin {
     private boolean wildFruit$protected() {
-        return WildFruitPolicy.protectsSpecies(((Seed)(Object)this).getSpecies().getRegistryName().toString());
+        return WildFruitPolicy.fixedTree(((Seed)(Object)this).getSpecies().getRegistryName().toString());
     }
     @Inject(method = "shouldPlant", at = @At("HEAD"), cancellable = true)
     private void wildFruit$noSelfPlant(Level level, BlockPos pos, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {

@@ -28,7 +28,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** Lemon must share mining protection, not managed berry planting/geometry/production. */
+/** Preserve paired native geometry, removal and picking; no planting via seeds or machines. */
 @GameTestHolder(WildFruitTrees.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class LemonMiningGameTests {
@@ -143,15 +143,17 @@ public final class LemonMiningGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(seeds));
         var context = new UseOnContext(player, InteractionHand.MAIN_HAND,
             new BlockHitResult(Vec3.atCenterOf(pos.below()), Direction.UP, pos.below(), false));
-        h.assertTrue(((BlockItem)seeds).place(new BlockPlaceContext(context)).consumesAction()
-            && level.getBlockState(pos).is(block), "Native lemon planting denied");
+        h.assertTrue(!((BlockItem)seeds).place(new BlockPlaceContext(context)).consumesAction()
+            && level.isEmptyBlock(pos), "Lemon seed planted a portable tree");
+        plant(h, pos, 0);
         var snapshot = net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, pos);
-        h.assertTrue(!MinecraftForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(snapshot, Blocks.GRASS_BLOCK.defaultBlockState(), player)),
-            "Lemon entered managed berry placement gate");
+        h.assertTrue(MinecraftForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(snapshot, Blocks.GRASS_BLOCK.defaultBlockState(), player)),
+            "Lemon bypassed the placement gate");
         for (int i = 0; i < 4; i++) ((net.minecraft.world.level.block.BonemealableBlock)block)
             .performBonemeal(level, level.random, pos, level.getBlockState(pos));
         h.assertTrue(level.getBlockState(pos).getValue(age(block)) == 4 && level.getBlockState(pos.above()).is(block),
             "Native lemon bonemeal growth changed");
+        ForageGameChecks.picking(h, player, pos);
         h.succeed();
     }
     /** Only resolved when the optional dependency is present. No optional types in outer signatures. */

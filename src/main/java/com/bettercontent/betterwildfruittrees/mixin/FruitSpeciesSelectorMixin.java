@@ -1,6 +1,6 @@
 package com.bettercontent.betterwildfruittrees.mixin;
 
-import com.bettercontent.betterwildfruittrees.WildFruitPolicy;
+import com.bettercontent.betterwildfruittrees.compat.RareResources;
 import com.ferreusveritas.dynamictrees.api.worldgen.BiomePropertySelectors.RandomSpeciesSelector;
 import com.ferreusveritas.dynamictrees.api.worldgen.BiomePropertySelectors.SpeciesSelection;
 import net.minecraft.core.BlockPos;
@@ -16,6 +16,6 @@ public abstract class FruitSpeciesSelectorMixin {
     @Inject(method = "getSpecies", at = @At("RETURN"), cancellable = true)
     private void wildFruit$rareSpecies(BlockPos pos, BlockState soil, RandomSource random,
                                       CallbackInfoReturnable<SpeciesSelection> cir) {
-        cir.setReturnValue(com.bettercontent.betterwildfruittrees.compat.RareResources.filter(cir.getReturnValue(), random, false));
+        cir.setReturnValue(RareResources.filter(cir.getReturnValue(), random));
     }
 }

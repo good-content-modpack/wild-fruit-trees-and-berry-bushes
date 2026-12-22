@@ -36,11 +36,16 @@ class ProductionRatesTest {
     }
     @Test void rarityIsAdditionalToNativePlacementFrequency() {
         assertEquals(8, WildFruitPolicy.FIELD_RARITY);
-        assertEquals(8, WildFruitPolicy.TREE_RARITY);
+        for (String name : WildFruitPolicy.ENERGY.keySet()) {
+            String id = name.equals("apple") ? "dynamictrees:apple_oak" : "dtfruitsdelight:" + name;
+            assertEquals(1, WildFruitPolicy.treeRarity(id), id);
+        }
+        for (String id : new String[]{WildFruitPolicy.SAGUARO, WildFruitPolicy.COCONUT, WildFruitPolicy.ANCIENT})
+            assertEquals(256, WildFruitPolicy.treeRarity(id), id);
         assertEquals(256, WildFruitPolicy.OPTIONAL_TREE_RARITY);
         assertEquals(256, 32 * WildFruitPolicy.FIELD_RARITY);
         assertEquals(3072, 384 * WildFruitPolicy.FIELD_RARITY);
-        assertEquals(328, 41 * WildFruitPolicy.TREE_RARITY);
+        assertEquals(41, 41 * WildFruitPolicy.treeRarity("dtfruitsdelight:pear"));
     }
     @Test void bankIsBoundedAndDoesNotMultiplyWithTimeJumps() {
         assertEquals(5000, ProductionRates.accrue(0, 0, 50_000_000));

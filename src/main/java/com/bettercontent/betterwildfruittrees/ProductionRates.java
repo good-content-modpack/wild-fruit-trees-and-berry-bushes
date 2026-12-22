@@ -19,7 +19,11 @@ public final class ProductionRates {
         };
         // Native ripe picking resets two stages below ripe. At randomTickSpeed=3 each block
         // receives 3/4096 random ticks per game tick; keep the native per-pick item distribution.
-        return yield == 0 ? 0 : FIELD_ITEMS * 2.0 * 4096 / (FIELD_PLANTS * yield * DAY_TICKS * 3);
+        return yield == 0 ? 0 : fieldChance(2, yield);
+    }
+
+    public static double fieldChance(int stages, double meanPick) {
+        return FIELD_ITEMS * (double) stages * 4096 / (FIELD_PLANTS * meanPick * DAY_TICKS * 3);
     }
 
     public static long accrue(long credit, long previous, long now) {

@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class StaticSpeciesSelectorMixin {
     @Inject(method = "getSpecies", at = @At("RETURN"), cancellable = true)
     private void wildFruit$directGate(BlockPos pos, BlockState soil, RandomSource random, CallbackInfoReturnable<SpeciesSelection> cir) {
-        cir.setReturnValue(RareResources.filter(cir.getReturnValue(), random, true));
+        cir.setReturnValue(RareResources.filter(cir.getReturnValue(), random));
     }
 }

@@ -5,6 +5,7 @@ import com.ferreusveritas.dynamictrees.api.worldgen.BiomePropertySelectors.Rando
 import com.ferreusveritas.dynamictrees.api.worldgen.BiomePropertySelectors.SpeciesSelection;
 import com.ferreusveritas.dynamictrees.tree.species.Species;
 import com.ferreusveritas.dynamictrees.worldgen.BiomeDatabase;
+import com.ferreusveritas.dynamictrees.worldgen.BiomeDatabases;
 import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -49,6 +50,8 @@ public final class RarityGameTests {
         var path = ModList.get().getModFileById("dtfruitsdelight").getFile()
                 .findResource("trees", "dtfruitsdelight", "world_gen", "default.json");
         var rules = JsonParser.parseString(java.nio.file.Files.readString(path)).getAsJsonArray();
+        var dimensionPath = java.nio.file.Path.of("trees/minecraft/world_gen/overworld.json");
+        if (java.nio.file.Files.exists(dimensionPath)) checkOverworldRules(h, rules, dimensionPath);
         var covered = new java.util.HashSet<String>();
         var soil = Blocks.GRASS_BLOCK.defaultBlockState();
         var oak = Species.REGISTRY.get(new ResourceLocation("dynamictrees:oak"));
@@ -71,10 +74,11 @@ public final class RarityGameTests {
                 var chance = entry.getChanceSelector();
                 var density = entry.getDensitySelector();
                 entry.setSpeciesSelector(selector, BiomeDatabase.Operation.SPLICE_BEFORE);
-                for (int roll = 0; roll < WildFruitPolicy.TREE_RARITY; roll++) {
-                    var random = new Rolls(1, true, pass+1, pass, WildFruitPolicy.TREE_RARITY, roll);
+                // Exercise every native weight, rejecting any extra RNG draw on either path.
+                for (int roll = 0; roll <= pass; roll++) {
+                    var random = new Rolls(1, true, pass+1, roll);
                     var result = entry.getSpeciesSelector().getSpecies(BlockPos.ZERO, soil, random);
-                    h.assertTrue(random.consumed() && result.isHandled() && result.getSpecies() == (roll==0 ? fruit : oak),
+                    h.assertTrue(random.consumed() && result.isHandled() && result.getSpecies() == (roll == pass ? fruit : oak),
                             "Protected fruit lottery/fallback changed " + id + " roll=" + roll);
                 }
                 var passRandom = new Rolls(1, true, pass+1, 0);
@@ -94,5 +98,42 @@ public final class RarityGameTests {
         h.assertTrue(ordinary.getSpecies(BlockPos.ZERO, soil, random).getSpecies() == oak && random.consumed(),
                 "Ordinary species were thinned or consumed an extra rarity draw");
         h.succeed();
+    }
+
+    private static void checkOverworldRules(GameTestHelper h, com.google.gson.JsonArray rules,
+                                            java.nio.file.Path path) throws java.io.IOException {
+        var dimension = JsonParser.parseString(java.nio.file.Files.readString(path)).getAsJsonArray();
+        var fallback = dimension.get(0).getAsJsonObject();
+        var exclusions = fallback.getAsJsonObject("select").getAsJsonArray("tags");
+        int count = WildFruitPolicy.ENERGY.size();
+        h.assertTrue(dimension.size() == count + 1 && exclusions.size() == count,
+                "Only uncovered biomes should receive the fallback");
+        for (int i = 0; i < count; i++) {
+            var nativeRule = rules.get(i).getAsJsonObject();
+            String tag = nativeRule.getAsJsonObject("select").get("tag").getAsString();
+            var restored = dimension.get(i + 1).getAsJsonObject();
+            var tags = restored.getAsJsonObject("select").getAsJsonArray("tags");
+            h.assertTrue(exclusions.get(i).getAsString().equals("!" + tag)
+                            && tags.size() == 2 && tags.get(0).getAsString().equals("#better_wild_fruit_trees:replaced_stands")
+                            && tags.get(1).getAsString().equals(tag) && restored.get("apply").equals(nativeRule.get("apply")),
+                    "Stand repair must preserve native tag, order and weights: " + tag);
+            if (tag.equals("#fruitsdelight:plants/apple_biomes"))
+                h.assertTrue(fallback.get("apply").equals(restored.get("apply")), "Fallback must use native apple weights");
+        }
+        var soil = Blocks.GRASS_BLOCK.defaultBlockState();
+        var overworld = BiomeDatabases.getDimensionalOrDefault(net.minecraft.world.level.Level.OVERWORLD.location());
+        h.assertTrue(overworld != BiomeDatabases.getDefault(), "Overworld tree rules not loaded");
+        var apple = Species.REGISTRY.get(new ResourceLocation("dynamictrees:apple_oak"));
+        for (var biome : java.util.List.of(Biomes.PLAINS, Biomes.DESERT, Biomes.OCEAN, Biomes.DEEP_DARK)) {
+            var draw = new Rolls(1, true, 41, 40);
+            var choice = overworld.getEntry(biome).getSpeciesSelector().getSpecies(BlockPos.ZERO, soil, draw);
+            h.assertTrue(draw.consumed() && choice.getSpecies() == apple, "Missing Overworld fallback: " + biome);
+        }
+        var birchDraw = new Rolls(1, true, 41, 40);
+        var pear = Species.REGISTRY.get(new ResourceLocation("dtfruitsdelight:pear"));
+        h.assertTrue(overworld.getEntry(Biomes.BIRCH_FOREST).getSpeciesSelector()
+                .getSpecies(BlockPos.ZERO, soil, birchDraw).getSpecies() == pear && birchDraw.consumed(),
+                "Apple fallback shadowed a native pear habitat");
+        System.out.println("Overworld fruit selector checks passed: " + path);
     }
 }
