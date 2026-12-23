@@ -1,4 +1,4 @@
-# Better Wild Fruit Trees — playtest qualification inventory
+# Wild Fruit Trees & Berry Bushes — playtest qualification inventory
 
 **Authoring only; no qualification verdict.** This describes the checked-out source, not proof that the build-69 staged binary contains it. Compare artifact identity, version, source provenance and the exact modpack pair before attributing any result to this source. No tests, builds, native servers or pack runs were executed for this inventory. Build 69 is a candidate reference, not execution approval.
 
