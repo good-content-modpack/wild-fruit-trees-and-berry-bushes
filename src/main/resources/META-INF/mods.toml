@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="[47,)"
 license="MIT"
-issueTrackerURL="https://github.com/better-content/better-wild-fruit-trees/issues"
+issueTrackerURL="https://github.com/better-content/wild-fruit-trees-and-berry-bushes/issues"
 [[mods]]
 modId="better_wild_fruit_trees"
 version="${file.jarVersion}"
-displayName="Better Wild Fruit Trees"
-displayURL="https://github.com/better-content/better-wild-fruit-trees"
-authors="Better Content"
+displayName="Wild Fruit Trees & Berry Bushes"
+displayURL="https://github.com/better-content/wild-fruit-trees-and-berry-bushes"
+authors="Good Content"
 description='''Large, bountiful, non-propagable wild fruit trees for Dynamic Trees and Fruits Delight.'''
 [[dependencies.better_wild_fruit_trees]]
 modId="forge"
