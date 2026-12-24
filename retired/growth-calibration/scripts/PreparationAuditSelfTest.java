@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest.queueproof;
+package com.goodcontent.wildfruittrees.gametest.queueproof;
 import java.nio.file.*;import java.util.*;import java.security.*;
 public final class PreparationAuditSelfTest {
  static String hash(Path p)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(p)));}

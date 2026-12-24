@@ -27,14 +27,14 @@ class CalibrationProfiles(unittest.TestCase):
         out = ROOT/'build/source-calibration-controls'/str(uuid.uuid4())
         out.mkdir(parents=True)
         sdk = Path('/home/dev/.sdkman/candidates/java/current/bin')
-        sources = [ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CalibrationPlan.java',
+        sources = [ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CalibrationPlan.java',
                    ROOT/'scripts/CalibrationPlanSelfTest.java',
-                   ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CoconutArchitecture.java',
+                   ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CoconutArchitecture.java',
                    ROOT/'scripts/CoconutArchitectureSelfTest.java']
         compiled = subprocess.run([str(sdk/'javac'), '-proc:none', '-d', str(out), *map(str, sources)], capture_output=True, text=True)
         (out/'javac.log').write_text(compiled.stdout + compiled.stderr)
         self.assertEqual(compiled.returncode, 0, compiled.stderr)
-        ran = subprocess.run([str(sdk/'java'), '-cp', str(out), 'com.bettercontent.betterwildfruittrees.gametest.CalibrationPlanSelfTest'], capture_output=True, text=True)
+        ran = subprocess.run([str(sdk/'java'), '-cp', str(out), 'com.goodcontent.wildfruittrees.gametest.CalibrationPlanSelfTest'], capture_output=True, text=True)
         (out/'recipes.log').write_text(ran.stdout + ran.stderr)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         rows = [line.split() for line in ran.stdout.splitlines()]
@@ -43,7 +43,7 @@ class CalibrationProfiles(unittest.TestCase):
             expected = [(FORMS[o], str(o*8+s), str(s), str(12345+104729*s), str(54321+104729*s))
                         for o in PROFILES[profile] for s in range(8)]
             self.assertEqual([tuple(x[1:]) for x in rows if x[0] == profile], expected)
-        coconut = subprocess.run([str(sdk/'java'), '-cp', str(out), 'com.bettercontent.betterwildfruittrees.gametest.CoconutArchitectureSelfTest'], capture_output=True, text=True)
+        coconut = subprocess.run([str(sdk/'java'), '-cp', str(out), 'com.goodcontent.wildfruittrees.gametest.CoconutArchitectureSelfTest'], capture_output=True, text=True)
         (out/'coconut-endpoint-controls.log').write_text(coconut.stdout + coconut.stderr)
         self.assertEqual(coconut.returncode, 0, coconut.stderr)
         print('Retained pure JDK profile controls:', out)
@@ -81,7 +81,7 @@ class CalibrationProfiles(unittest.TestCase):
         good = synthetic('ancient')
         for text in ('', ' ', good.replace('All 1', 'All 0'), good.replace('All 1', 'All 2'), good.replace('1 GAME TESTS COMPLETE', '0 GAME TESTS COMPLETE'),
                      good + '\nAll 1 required tests passed',
-                     good.replace('better_wild_fruit_calibration', 'better_wild_fruit_trees'),
+                     good.replace('better_wild_fruit_calibration', 'wild_fruit_trees'),
                      good.replace('profile=ancient', 'profile=all'),
                      good.replace('samples=8', 'samples=32'),
                      good.replace('OPTIONAL_NATIVE_REDWOOD_BINDING', 'MISSING_BINDING')):
@@ -105,7 +105,7 @@ class CalibrationProfiles(unittest.TestCase):
         sdk = ['--launchTarget', 'forgegametestserveruserdev', '--gameDir', '.',
                '--fml.forgeVersion', '47.4.13', '--fml.mcVersion', '1.20.1',
                '--fml.forgeGroup', 'net.minecraftforge', '--fml.mcpVersion', '20230612.114412']
-        existing_mixin = ['--mixin.config', 'better_wild_fruit_trees.mixins.json']
+        existing_mixin = ['--mixin.config', 'wild_fruit_trees.mixins.json']
         expected = sdk + ['--nogui'] + existing_mixin
         valid = lambda args: args == expected
         self.assertTrue(valid(expected))
@@ -128,8 +128,8 @@ class CalibrationProfiles(unittest.TestCase):
         init = (ROOT/'gradle/finite-calibration-model.init.gradle').read_text()
         for args in (sdk + ['--nogui'], expected + existing_mixin,
                      sdk + ['--nogui', '--mixin.config', 'wrong.mixins.json'],
-                     sdk + ['--mixin.config', '--nogui', 'better_wild_fruit_trees.mixins.json'],
-                     sdk + ['--nogui', '--mixin.config', '/other/better_wild_fruit_trees.mixins.json']):
+                     sdk + ['--mixin.config', '--nogui', 'wild_fruit_trees.mixins.json'],
+                     sdk + ['--nogui', '--mixin.config', '/other/wild_fruit_trees.mixins.json']):
             self.assertFalse(valid(args))
         self.assertIn('ACTUAL_MODEL_MISMATCH.json', init)
         self.assertIn('ACTUAL_ENGINE_MODEL_MISMATCH.json', init)
@@ -138,7 +138,7 @@ class CalibrationProfiles(unittest.TestCase):
         self.assertIn('StandardOpenOption.CREATE_NEW', init)
 
     def test_main_matrix_and_native_physics_guards_remain(self):
-        source = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalGrowthCalibration.java').read_text()
+        source = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalGrowthCalibration.java').read_text()
         self.assertIn('probe(h, CalibrationPlan.select("all"), 0, true)', source)
         self.assertIn('timeoutTicks = 2000', source)
         for text in ('pulse <= 4096', 'new MegaSubstance().apply(level, root)', 'CactusNativeFixture.fresh(level, root.above(), source)',
@@ -147,8 +147,8 @@ class CalibrationProfiles(unittest.TestCase):
                      'RandomSource.create(selected.growthSeed())', 'level.random.setSeed(selected.levelSeed())',
                      'branch.growSignal(level, root.above(), new GrowSignal(tree, root, tree.getEnergy(level, root), random, Direction.UP))'):
             self.assertIn(text, source)
-        coconut = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CoconutNativeFixture.java').read_text()
-        consumer = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
+        coconut = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CoconutNativeFixture.java').read_text()
+        consumer = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
         self.assertIn('static ItemStack fallingDrop(Block block, FallingBlockEntity entity)', coconut)
         self.assertIn('return ((IFallingFruit)block).getDropOnFallItems(entity);', coconut)
         self.assertIn('CoconutNativeFixture.fallingDrop(block, entity)', consumer)
@@ -163,9 +163,9 @@ class CalibrationProfiles(unittest.TestCase):
         self.assertIn('dependsOn("reobfJar", verifyGrowthReferences)', build)
 
     def test_acceptance_probe_owns_native_ticking_and_original_helper_deadline(self):
-        source = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalGrowthCalibration.java').read_text()
-        consumer = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
-        births = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CalibrationBirths.java').read_text()
+        source = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalGrowthCalibration.java').read_text()
+        consumer = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
+        births = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CalibrationBirths.java').read_text()
         self.assertIn('@GameTest(template = "empty", timeoutTicks = 2000)\n    public static void optionalNativePulseCadenceUsesEachMeasuredReference', consumer)
         self.assertIn('h.getTick() < 2000', source)
         self.assertIn('CalibrationBirths.armTicks(h, new BlockPos(-160, 160, 48))', source)
@@ -202,17 +202,17 @@ class CalibrationProfiles(unittest.TestCase):
                             for dx, dz in ((0, 1), (-1, 0), (0, -1), (1, 0))
                             for d in range(1, 4) for h in range(2, 5)))
         self.assertTrue(any(not eligible(x, 3, 0, 0) for x in range(16)))
-        fixture = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CactusNativeFixture.java').read_text()
+        fixture = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CactusNativeFixture.java').read_text()
         self.assertIn('CactusBranchBlock.CactusThickness.BRANCH', fixture)
         self.assertIn('CoordUtils.coordHashCode(tip.above(), 0) & 6', fixture)
-        consumer = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
+        consumer = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
         for token in ('CactusNativeFixture.fruitingArm(level, pos, tree)', 'Invalid native geometry spent allowance',
                       'Empty allowance placed native product', 'Native placements and allowance debits disagree'):
             self.assertIn(token, consumer)
 
     def test_legacy_witnesses_are_read_only_and_outside_measured_loop(self):
-        witness = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/LegacyGrowthWitness.java').read_text()
-        source = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/GrowthRateGameTests.java').read_text()
+        witness = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/LegacyGrowthWitness.java').read_text()
+        source = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/GrowthRateGameTests.java').read_text()
         for forbidden in ('setBlock(', 'setSeed(', 'nextInt(', 'nextFloat(', 'RandomSource.create(',
                           'runAfterDelay(', 'addRegionTicket(', '.tick(', '.discard(', 'setFertility(',
                           'getChunk(', 'setDayTime('):

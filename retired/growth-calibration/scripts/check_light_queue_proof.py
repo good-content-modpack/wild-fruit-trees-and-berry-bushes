@@ -5,7 +5,7 @@ from verify_artifact import classify_log
 from coconut_mapping import class_info
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'src/lightQueueProof'
-PKG='com/bettercontent/betterwildfruittrees/gametest/queueproof/mixin/'
+PKG='com/goodcontent/wildfruittrees/gametest/queueproof/mixin/'
 FORGE_SHA='86ce0a0aa09201b566430dfec17f7a03fd2acbd16e04b17992b6ad5e78df4b0f'
 HANDLERS={
  'ThreadedPipelineMixin':{'proof$issue':1,'proof$issued':1,'proof$staged':1,'proof$batch':1,'proof$solverBefore':1,'proof$solverAfter':1,'proof$task':2,'proof$retire':1,'proof$runEnd':1,'proof$send':1},
@@ -14,7 +14,7 @@ HANDLERS={
  'TicketRemovalMixin':{'proof$removed':2},'TicketCallbackMixin':{'proof$sent':1},'MainCallbackMixin':{'proof$begin':1,'proof$end':1},'NotificationMixin':{'proof$sent':1},'PreparationInfoMixin':{'proof$scopeSpawn':1,'proof$scopeClear':1,'proof$clear':1},'PreparationSpawnMixin':{'proof$scope':1,'proof$clear':1}}
 
 def check_sources(base=BASE):
- cfg=json.loads((base/'resources/better_wild_fruit_trees.light-queue-proof.mixins.json').read_text())
+ cfg=json.loads((base/'resources/wild_fruit_trees.light-queue-proof.mixins.json').read_text())
  assert cfg['required'] is True and cfg['injectors']['defaultRequire']==1
  assert cfg['package'].replace('.','/')==PKG.rstrip('/')
  sources=list((base/'java').rglob('*.java'))
@@ -25,7 +25,7 @@ def check_sources(base=BASE):
   if p.parent.name=='mixin':
    assert 'new 'not in t and 'System.out'not in t and 'getAsInt();'not in t.replace('original.getAsInt();',''), 'Hot allocation/I/O/requery'
  expected=[]
- for p in (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest').glob('*.java'):
+ for p in (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest').glob('*.java'):
   t=p.read_text()
   if '@GameTestHolder(WildFruitTrees.MOD_ID)' in t:
    assert '@PrefixGameTestTemplate(false)' in t,'Native registry identity prefix drift'
@@ -38,7 +38,7 @@ def check_sources(base=BASE):
  expected+=['samechunkstablepriority','crosschunkmixedpriority','neighborpropagation']
  assert len(set(expected))==29,'Duplicate native registry name'
  assert (base/'resources/light-queue-proof-required-tests.txt').read_text().splitlines()==sorted(expected),'Original26/proof3 manifest drift'
- fixture=(base/'java/com/bettercontent/betterwildfruittrees/gametest/queueproof/LightQueueProofGameTests.java').read_text()
+ fixture=(base/'java/com/goodcontent/wildfruittrees/gametest/queueproof/LightQueueProofGameTests.java').read_text()
  assert fixture.count('@GameTest(')==3 and 'ordinal==0' in fixture and 'which*2+ordinal'in fixture
  assert '.join('not in fixture and '.managedBlock('not in fixture and '.runLightUpdates('not in fixture
  assert 'getChunkNow' in fixture and 'getTick()+100' in fixture and 'future.getNow(null)' in fixture
@@ -127,8 +127,8 @@ def sdk(forge,processor,srg,built_map=None,built_classes=None):
  # Inert realm loads the ACTUAL compiled source mixin bodies and actual SDK types, never World/engine.
  realmcp=':'.join(map(str,[out/'classes',*cp]));realm=ROOT/'scripts/NativeObserverRealmSelfTest.java'
  r=subprocess.run(['javac','--release','17','-proc:none','-cp',realmcp,'-d',str(out/'classes'),str(realm)],capture_output=True,text=True,timeout=30);(out/'realm-javac.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stdout+r.stderr
- r=subprocess.run(['java','-Xmx192m','-cp',realmcp,'com.bettercontent.betterwildfruittrees.gametest.queueproof.NativeObserverRealmSelfTest'],capture_output=True,text=True,timeout=30);(out/'realm.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stdout+r.stderr
- bytecode=subprocess.check_output(['javap','-p','-c','-v','-classpath',str(out/'classes'),'com.bettercontent.betterwildfruittrees.gametest.queueproof.NativeObserver'],text=True);(out/'NativeObserver.javap.txt').write_text(bytecode)
+ r=subprocess.run(['java','-Xmx192m','-cp',realmcp,'com.goodcontent.wildfruittrees.gametest.queueproof.NativeObserverRealmSelfTest'],capture_output=True,text=True,timeout=30);(out/'realm.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stdout+r.stderr
+ bytecode=subprocess.check_output(['javap','-p','-c','-v','-classpath',str(out/'classes'),'com.goodcontent.wildfruittrees.gametest.queueproof.NativeObserver'],text=True);(out/'NativeObserver.javap.txt').write_text(bytecode)
  assert not re.search(r'\d+: (new|invokedynamic)\b',bytecode),'Observer adapter allocates'
  for forbidden in ('Runnable.run','IntSupplier.getAsInt','ObjectList.add','SortedArraySet.remove','ProcessorHandle.tell','BlockableEventLoop.execute','runLightUpdates','java/lang/System.out'):
   assert forbidden not in bytecode,'Original operation or I/O in diagnostic boundary: '+forbidden

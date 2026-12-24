@@ -13,7 +13,7 @@ PINS={RNG:'015f279fdbb1a942b2d4bebfd1e74484f1369cb6bd3a9710fff479540362c430',ROO
 
 def check_refmap(data):
     mappings=data['mappings'];assert data['data']['searge']==mappings
-    prefix='com/bettercontent/betterwildfruittrees/gametest/growthv2/mixin/'
+    prefix='com/goodcontent/wildfruittrees/gametest/growthv2/mixin/'
     assert set(mappings)=={prefix+'RootRandomTickIsolationMixin',prefix+'TickingHolderAccess',prefix+'LegacyRandomSeedAccess'}
     root=mappings[prefix+'RootRandomTickIsolationMixin'];holder=mappings[prefix+'TickingHolderAccess']
     assert root['randomTick'+DESC]=='L'+ROOTY+';m_213898_'+DESC

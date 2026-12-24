@@ -1,6 +1,6 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
-import com.bettercontent.betterwildfruittrees.WildFruitTrees;
+import com.goodcontent.wildfruittrees.WildFruitTrees;
 import com.ferreusveritas.dynamictrees.block.branch.BranchBlock;
 import com.ferreusveritas.dynamictrees.block.entity.SpeciesBlockEntity;
 import com.ferreusveritas.dynamictrees.block.leaves.DynamicLeavesBlock;
@@ -24,9 +24,9 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = WildFruitTrees.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public final class LegacyGrowthWitness {
     private static boolean enabled() {
-        return Boolean.getBoolean("better_wild_fruit_trees.growthDiagnostics")
+        return Boolean.getBoolean("wild_fruit_trees.growthDiagnostics")
             && Boolean.getBoolean("forge.gameTestServer")
-            && "better_wild_fruit_trees".equals(System.getProperty("forge.enabledGameTestNamespaces"));
+            && "wild_fruit_trees".equals(System.getProperty("forge.enabledGameTestNamespaces"));
     }
     private static boolean inside(BlockPos pos) {
         return pos.getX() >= 4 && pos.getX() <= 92 && pos.getY() >= 160 && pos.getY() <= 220

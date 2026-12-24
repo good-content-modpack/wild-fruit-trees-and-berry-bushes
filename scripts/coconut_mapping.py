@@ -5,7 +5,7 @@ import sys
 import zipfile
 
 TARGET = 'net/hibiscus/naturespirit/blocks/CoconutBlock'
-MIXIN = 'com/bettercontent/betterwildfruittrees/mixin/CoconutFoodBlockMixin'
+MIXIN = 'com/goodcontent/wildfruittrees/mixin/CoconutFoodBlockMixin'
 INTERFACE = 'net/minecraft/world/level/block/BonemealableBlock'
 METHODS = {
     'isValidBonemealTarget': ('m_7370_', '(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Z'),

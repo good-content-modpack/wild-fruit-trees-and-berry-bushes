@@ -1,10 +1,10 @@
-import com.bettercontent.betterwildfruittrees.gametest.queueproof.QueueProofRegistry;
+import com.goodcontent.wildfruittrees.gametest.queueproof.QueueProofRegistry;
 import java.nio.file.*;
 import java.util.*;
 
 /** Pure registry records, never invented Minecraft API/classes or runtime registration proof. */
 public final class QueueProofRegistrySelfTest {
- static final String NS="better_wild_fruit_trees";
+ static final String NS="wild_fruit_trees";
  static void rejected(Set<String> expected,List<QueueProofRegistry.Entry> entries){try{QueueProofRegistry.validate(expected,entries,NS);}catch(IllegalStateException expectedFailure){return;}throw new AssertionError("bad registry accepted");}
  public static void main(String[] args)throws Exception{
   var literal=Files.readAllLines(Path.of(args[0]));Set<String> expected=new TreeSet<>(literal);if(literal.size()!=29||expected.size()!=29)throw new AssertionError("exact29");

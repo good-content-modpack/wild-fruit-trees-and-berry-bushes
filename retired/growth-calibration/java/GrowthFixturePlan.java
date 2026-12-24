@@ -1,13 +1,13 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
-import com.bettercontent.betterwildfruittrees.TreeGrowthRates;
-import com.bettercontent.betterwildfruittrees.WildFruitPolicy;
+import com.goodcontent.wildfruittrees.TreeGrowthRates;
+import com.goodcontent.wildfruittrees.WildFruitPolicy;
 import java.util.List;
 import java.util.Set;
 
 /** Native-only fixture selection. Never referenced by a production gameplay class. */
 public final class GrowthFixturePlan {
-    public static final String PREFIX = "better_wild_fruit_trees.";
+    public static final String PREFIX = "wild_fruit_trees.";
     public static final String BATCH = "wft_growth_v2_only";
     public static final String NAME = "nativefreshgrowthcalibration";
     public static final Set<String> LEGACY = Set.of("apple", "bayberry", "durian", "fig", "hawberry", "kiwi",

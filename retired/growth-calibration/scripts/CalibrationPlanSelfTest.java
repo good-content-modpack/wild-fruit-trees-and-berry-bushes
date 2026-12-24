@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 /** Pure JDK source-control oracle: does not link Minecraft, Forge, addons or the mod. */
 public final class CalibrationPlanSelfTest {

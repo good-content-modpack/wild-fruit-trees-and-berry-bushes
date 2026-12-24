@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 import java.io.*;
 import java.nio.file.*;

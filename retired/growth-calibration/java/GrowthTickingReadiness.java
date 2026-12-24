@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 /** Pure identity oracle for an already-observed native TICKING future; never waits or loads. */
 public final class GrowthTickingReadiness {

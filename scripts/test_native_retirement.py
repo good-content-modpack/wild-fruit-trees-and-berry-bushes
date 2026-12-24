@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest'
+PKG = ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest'
 
 
 def registered(sources):

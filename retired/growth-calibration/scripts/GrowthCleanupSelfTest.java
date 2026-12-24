@@ -1,5 +1,5 @@
-import com.bettercontent.betterwildfruittrees.gametest.GrowthPlotCleanup;
-import com.bettercontent.betterwildfruittrees.gametest.GrowthOwnedResources;
+import com.goodcontent.wildfruittrees.gametest.GrowthPlotCleanup;
+import com.goodcontent.wildfruittrees.gametest.GrowthOwnedResources;
 import java.util.*;
 
 /** Fake-port regression, not native world/geometry acceptance. */

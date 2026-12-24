@@ -1,4 +1,4 @@
-import com.bettercontent.betterwildfruittrees.gametest.queueproof.*;
+import com.goodcontent.wildfruittrees.gametest.queueproof.*;
 import java.util.*;
 import java.util.function.BooleanSupplier;
 
@@ -21,15 +21,15 @@ public final class QueuePreparationSelfTest {
   public void pump(BooleanSupplier stop){events.add("pump");if(mode.equals("reentry"))QueueClearPolicy.prepare(this,TILES);if(mode.equals("timeout")){clock=QueueClearPolicy.BUDGET_NANOS;check(stop.getAsBoolean());return;}if(mode.equals("early-pump"))return;ready=true;check(stop.getAsBoolean());}
  }
  static void scopes(){
-  for(String name:QueueProofRegistry.PROOF_NAMES){try(var info=PreparationScope.info(name,"better_wild_fruit_trees:growth")){check(info.qualified());try(var spawn=PreparationScope.spawn()){
-   try(var nested=PreparationScope.info("nativefreshgrowthcalibration","better_wild_fruit_trees:growth")){check(!nested.qualified());try(var ns=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
+  for(String name:QueueProofRegistry.PROOF_NAMES){try(var info=PreparationScope.info(name,"wild_fruit_trees:growth")){check(info.qualified());try(var spawn=PreparationScope.spawn()){
+   try(var nested=PreparationScope.info("nativefreshgrowthcalibration","wild_fruit_trees:growth")){check(!nested.qualified());try(var ns=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
    try(var directNested=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}
    check(PreparationScope.takeSpawnClear());reject(()->PreparationScope.takeSpawnClear());
   }}check(!PreparationScope.active());}
-  for(String template:List.of("other:growth","minecraft:growth","better_wild_fruit_trees:other","growth"))try(var info=PreparationScope.info("samechunkstablepriority",template)){check(!info.qualified());try(var spawn=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
-  try(var info=PreparationScope.info("samechunkstablepriority","better_wild_fruit_trees:growth")){check(PreparationScope.takeInfoClear());reject(()->PreparationScope.takeInfoClear());}
-  RuntimeException original=new RuntimeException("original");try{try(var info=PreparationScope.info("neighborpropagation","better_wild_fruit_trees:growth");var spawn=PreparationScope.spawn()){throw original;}}catch(RuntimeException caught){check(caught==original);}check(!PreparationScope.active());
-  try(var info=PreparationScope.info("crosschunkmixedpriority","better_wild_fruit_trees:growth")){try{try(var spawn=PreparationScope.spawn()){throw original;}}catch(RuntimeException caught){check(caught==original);}try(var unrelated=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
+  for(String template:List.of("other:growth","minecraft:growth","wild_fruit_trees:other","growth"))try(var info=PreparationScope.info("samechunkstablepriority",template)){check(!info.qualified());try(var spawn=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
+  try(var info=PreparationScope.info("samechunkstablepriority","wild_fruit_trees:growth")){check(PreparationScope.takeInfoClear());reject(()->PreparationScope.takeInfoClear());}
+  RuntimeException original=new RuntimeException("original");try{try(var info=PreparationScope.info("neighborpropagation","wild_fruit_trees:growth");var spawn=PreparationScope.spawn()){throw original;}}catch(RuntimeException caught){check(caught==original);}check(!PreparationScope.active());
+  try(var info=PreparationScope.info("crosschunkmixedpriority","wild_fruit_trees:growth")){try{try(var spawn=PreparationScope.spawn()){throw original;}}catch(RuntimeException caught){check(caught==original);}try(var unrelated=PreparationScope.spawn()){check(!PreparationScope.takeSpawnClear());}}
   check(!PreparationScope.active());
  }
  static void footprint(){

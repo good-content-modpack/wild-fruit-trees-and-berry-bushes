@@ -142,14 +142,14 @@ class DiagnosticGateTest(unittest.TestCase):
 class OptionalArchiveContractTest(unittest.TestCase):
     """Synthetic archive-shape contracts, not a compiled/native artifact acceptance substitute."""
     def entries(self):
-        package = 'com.bettercontent.betterwildfruittrees'
+        package = 'com.goodcontent.wildfruittrees'
         mapped = {'FruitBlockMixin', 'StaffMixin', 'RecipeManagerMixin', 'RootRemovalMixin', 'CoconutFoodBlockMixin'}
         mixins = mapped | {'MegaSubstanceMixin', 'StaticSpeciesSelectorMixin', 'CactusFruitGenFeatureMixin',
                            'PalmFruitGenFeatureMixin', 'CactusHardnessMixin', 'CoconutReplacementMixin', 'PodBlockMixin'}
         config = {'required': True, 'injectors': {'defaultRequire': 1}, 'package': package + '.mixin',
                   'plugin': package + '.compat.AddonMixins', 'mixins': sorted(mixins)}
-        entries = {'META-INF/MANIFEST.MF': 'MixinConfigs: better_wild_fruit_trees.mixins.json\n',
-                   'better_wild_fruit_trees.mixins.json': json.dumps(config),
+        entries = {'META-INF/MANIFEST.MF': 'MixinConfigs: wild_fruit_trees.mixins.json\n',
+                   'wild_fruit_trees.mixins.json': json.dumps(config),
                    n.REFMAP: json.dumps({'mappings': {package.replace('.', '/') + '/mixin/' + name: {'method': 'mapped'} for name in mapped}})}
         refmap = json.loads(entries[n.REFMAP])
         refmap['mappings'][MIXIN] = synthetic_coconut_mappings()
@@ -211,32 +211,32 @@ class OptionalArchiveContractTest(unittest.TestCase):
             entries[n.REFMAP] = json.dumps(mapping)
             with self.assertRaises(AssertionError): self.check(entries)
         entries = self.entries()
-        del entries['com/bettercontent/betterwildfruittrees/compat/AddonMixins.class']
+        del entries['com/goodcontent/wildfruittrees/compat/AddonMixins.class']
         with self.assertRaises(AssertionError): self.check(entries)
 
     def test_optional_native_path_cannot_be_omitted_from_registration(self):
         entries = self.entries()
-        config = json.loads(entries['better_wild_fruit_trees.mixins.json'])
+        config = json.loads(entries['wild_fruit_trees.mixins.json'])
         config['mixins'].remove('PodBlockMixin')
-        entries['better_wild_fruit_trees.mixins.json'] = json.dumps(config)
+        entries['wild_fruit_trees.mixins.json'] = json.dumps(config)
         with self.assertRaises(AssertionError): self.check(entries)
 
     def test_fixture_or_optional_upstream_implementation_must_not_ship(self):
         for path in ['light-queue-proof-bindings.properties', 'light-queue-proof-classes.sha256',
-                     'better_wild_fruit_trees.light-queue-proof.mixins.json', 'better_wild_fruit_trees.light-queue-proof.refmap.json',
+                     'wild_fruit_trees.light-queue-proof.mixins.json', 'wild_fruit_trees.light-queue-proof.refmap.json',
                      'light-queue-proof/pipeline-v1.wftq', 'misplaced.wftq',
-                     'com/bettercontent/betterwildfruittrees/gametest/queueproof/QueueProofLedger.class',
+                     'com/goodcontent/wildfruittrees/gametest/queueproof/QueueProofLedger.class',
                      'original-events-bindings.properties', 'original-events-classes.sha256',
                      'original-events/sample-0.wftord', 'misplaced.wftord',
-                     'com/bettercontent/betterwildfruittrees/gametest/OrderedEvents.class',
-                     'com/bettercontent/betterwildfruittrees/gametest/OrderedEvents$Scope.class',
-                     'better_wild_fruit_trees.native-light.mixins.json',
-                     'better_wild_fruit_trees.native-light.refmap.json',
-                     'com/bettercontent/betterwildfruittrees/gametest/nativeprobe/LeavesLightTraceMixin.class',
-                     'com/bettercontent/betterwildfruittrees/gametest/NativeStateCodes.class',
-                     'com/bettercontent/betterwildfruittrees/gametest/StateCodebook.class',
-                     'com/bettercontent/betterwildfruittrees/gametest/OriginalLightTrace.class',
-                     'com/bettercontent/betterwildfruittrees/gametest/OptionalTreeGameTests.class',
+                     'com/goodcontent/wildfruittrees/gametest/OrderedEvents.class',
+                     'com/goodcontent/wildfruittrees/gametest/OrderedEvents$Scope.class',
+                     'wild_fruit_trees.native-light.mixins.json',
+                     'wild_fruit_trees.native-light.refmap.json',
+                     'com/goodcontent/wildfruittrees/gametest/nativeprobe/LeavesLightTraceMixin.class',
+                     'com/goodcontent/wildfruittrees/gametest/NativeStateCodes.class',
+                     'com/goodcontent/wildfruittrees/gametest/StateCodebook.class',
+                     'com/goodcontent/wildfruittrees/gametest/OriginalLightTrace.class',
+                     'com/goodcontent/wildfruittrees/gametest/OptionalTreeGameTests.class',
                      'com/ferreusveritas/dynamictreesplus/tree/CactusSpecies.class',
                      'net/hibiscus/naturespirit/blocks/CoconutBlock.class',
                      'xueluoanping/dtnatures_spirit/systems/featuregen/PalmFruitGenFeature.class',

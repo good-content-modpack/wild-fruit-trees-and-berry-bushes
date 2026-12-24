@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.goodcontent.wildfruittrees.gametest.growthv2.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "wild_fruit_trees.growth-v2.refmap.json",
+  "mixins": ["RootRandomTickIsolationMixin", "TickingHolderAccess", "LegacyRandomSeedAccess"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,5 +1,5 @@
 {
-  "type": "better_wild_fruit_trees:bush_field",
+  "type": "wild_fruit_trees:bush_field",
   "config": {
     "block": "ars_nouveau:sourceberry_bush"
   }

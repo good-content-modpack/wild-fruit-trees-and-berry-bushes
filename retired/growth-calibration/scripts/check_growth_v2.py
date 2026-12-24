@@ -144,7 +144,7 @@ def validate_attempt(attempt, scope, profile, control='none', require_success=Tr
     assert before['attempt']==attempt.name and before['growthFixtureVersion']=='v2' and before['growthFixtureScope']==scope and before['growthFixtureControl']==control
     assert before['worldAbsent']=='true' and before['propertiesAbsent']=='true' and before['authoredSeed']=='8675309'
     assert before['growthDiagnostics']=='false' and before['originalEventTraceScope']=='NONE'
-    assert before['actualNamespace']=='better_wild_fruit_trees' and before['profile']=='main26'
+    assert before['actualNamespace']=='wild_fruit_trees' and before['profile']=='main26'
     rows=read_rows(attempt/'growth-v2-results.jsonl')
     assert rows[0]['data']['bindings']==binding and rows[0]['data']['bindingSha256']==sha(p)
     return validate_rows(rows,scope,profile,control,require_success)

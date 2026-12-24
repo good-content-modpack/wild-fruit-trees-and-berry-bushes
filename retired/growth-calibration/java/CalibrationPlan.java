@@ -1,11 +1,11 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Nonshipping diagnostic selection. Canonical indices and the original per-form seeds never reindex. */
 public final class CalibrationPlan {
-    public static final String PROPERTY = "better_wild_fruit_trees.calibration.forms";
+    public static final String PROPERTY = "wild_fruit_trees.calibration.forms";
     public static final String NAMESPACE = "better_wild_fruit_calibration";
     public enum Form {
         SAGUARO("dynamictreesplus:saguaro_cactus"),

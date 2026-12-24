@@ -17,15 +17,15 @@ class KiwiTraceScopeTest(unittest.TestCase):
         self.assertIn('receipt.setProperty("originalEventTraceScope", if (originalEventTrace) originalEventTraceScope else "NONE")', build)
         self.assertIn('binding.setProperty("traceScope", originalEventTraceScope)', build)
         self.assertIn(':traceScope=kiwi-v1', build)
-        profile = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OriginalTraceProfile.java').read_text()
-        self.assertIn('Boolean.getBoolean("better_wild_fruit_trees.originalEventTrace")', profile)
+        profile = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OriginalTraceProfile.java').read_text()
+        self.assertIn('Boolean.getBoolean("wild_fruit_trees.originalEventTrace")', profile)
         self.assertIn('"kiwi-v1".equals(System.getProperty(', profile)
         # The independent existing whole stripped-file SHA gate still pins ALL original callbacks/body.
         from test_native_light_probe import OriginalLightProbeTest
         OriginalLightProbeTest().test_only_observation_statements_added_to_original_fixture()
 
     def test_distinct_dictionary_not_silent_orange_widening(self):
-        adapter = (ROOT/'src/nativeProbe/java/com/bettercontent/betterwildfruittrees/gametest/NativeStateCodes.java').read_text()
+        adapter = (ROOT/'src/nativeProbe/java/com/goodcontent/wildfruittrees/gametest/NativeStateCodes.java').read_text()
         self.assertIn('public static final String SCOPE = "original-orange-blocks-v1";', adapter)
         self.assertIn('private static final Set<String> NATIVE_KEYS = Set.of("dynamictrees:rooty_dirt", "dynamictrees:oak_branch", "dtfruitsdelight:orange_leaves");', adapter)
         self.assertIn('private static final Set<String> KIWI_KEYS = Set.of("dynamictrees:rooty_dirt", "dynamictrees:jungle_branch", "dtfruitsdelight:kiwi_leaves");', adapter)
@@ -41,11 +41,11 @@ class KiwiTraceScopeTest(unittest.TestCase):
         classes = out/'classes'
         classes.mkdir(parents=True)
         names = ['OriginalEventCompare.java', 'KiwiOriginalEventCompare.java', 'OrderedEventsSelfTest.java', 'KiwiCompletionReceiptSelfTest.java']
-        sources = [ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OrderedEvents.java', *[ROOT/'scripts'/n for n in names]]
+        sources = [ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OrderedEvents.java', *[ROOT/'scripts'/n for n in names]]
         p = subprocess.run(['javac', '--release', '17', '-d', str(classes), *map(str, sources)], capture_output=True, text=True, timeout=30)
         (out/'javac.log').write_text(p.stdout+p.stderr)
         self.assertEqual(0, p.returncode, p.stderr)
-        p = subprocess.run(['java', '-cp', str(classes), 'com.bettercontent.betterwildfruittrees.gametest.KiwiCompletionReceiptSelfTest', str(out/'evidence')], capture_output=True, text=True, timeout=30)
+        p = subprocess.run(['java', '-cp', str(classes), 'com.goodcontent.wildfruittrees.gametest.KiwiCompletionReceiptSelfTest', str(out/'evidence')], capture_output=True, text=True, timeout=30)
         (out/'controls.log').write_text(p.stdout+p.stderr)
         self.assertEqual(0, p.returncode, p.stdout+p.stderr)
 

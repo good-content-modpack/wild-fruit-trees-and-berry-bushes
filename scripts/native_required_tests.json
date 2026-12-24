@@ -1,6 +1,6 @@
 {
   "schema": "bc.wft_native_inventory.v2",
-  "namespace": "better_wild_fruit_trees",
+  "namespace": "wild_fruit_trees",
   "category": "FUNCTIONAL_CALIBRATION_RETIRED",
   "required_tests": [
     "growthrategametests.nativegrowthfrequencyisconstantwithoutageorsizetransitions",

@@ -1,6 +1,6 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
-import com.bettercontent.betterwildfruittrees.*;
+import com.goodcontent.wildfruittrees.*;
 import com.ferreusveritas.dynamictrees.api.TreeHelper;
 import com.ferreusveritas.dynamictrees.block.branch.BranchBlock;
 import com.ferreusveritas.dynamictrees.block.rooty.RootyBlock;

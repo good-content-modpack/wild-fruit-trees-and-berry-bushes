@@ -17,10 +17,10 @@ class NativeFruitingGeometry(unittest.TestCase):
                             for dx, dz in ((0, 1), (-1, 0), (0, -1), (1, 0))
                             for d in range(1, 4) for h in range(2, 5)))
         self.assertTrue(any(not eligible(x, 3, 0, 0) for x in range(16)))
-        fixture = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/CactusNativeFixture.java').read_text()
+        fixture = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/CactusNativeFixture.java').read_text()
         self.assertIn('CactusBranchBlock.CactusThickness.BRANCH', fixture)
         self.assertIn('CoordUtils.coordHashCode(tip.above(), 0) & 6', fixture)
-        consumer = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
+        consumer = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OptionalTreeGameTests.java').read_text()
         for token in ('CactusNativeFixture.fruitingArm(level, pos, tree)', 'Invalid native geometry spent allowance',
                       'Empty allowance placed native product', 'Native placements and allowance debits disagree'):
             self.assertIn(token, consumer)

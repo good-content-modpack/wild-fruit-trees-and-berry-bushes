@@ -1,5 +1,5 @@
-package com.bettercontent.betterwildfruittrees.gametest.queueproof;
-import com.bettercontent.betterwildfruittrees.gametest.queueproof.mixin.*;
+package com.goodcontent.wildfruittrees.gametest.queueproof;
+import com.goodcontent.wildfruittrees.gametest.queueproof.mixin.*;
 import it.unimi.dsi.fastutil.objects.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import java.lang.reflect.*;

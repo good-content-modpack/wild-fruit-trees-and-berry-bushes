@@ -18,7 +18,7 @@ class BushResources(unittest.TestCase):
         for key, block in patches.items():
             namespace, name = key.split(':')
             data = json.loads((ROOT / 'data' / namespace / 'worldgen/configured_feature' / (name + '.json')).read_text())
-            self.assertEqual(data, {'type': 'better_wild_fruit_trees:bush_field', 'config': {'block': block}})
+            self.assertEqual(data, {'type': 'wild_fruit_trees:bush_field', 'config': {'block': block}})
         actual = list((ROOT / 'data').glob('*/worldgen/configured_feature/*.json'))
         self.assertEqual(len(actual), len(patches), 'Do not override trees or non-bush plants')
         self.assertFalse(list((ROOT / 'data').glob('*/worldgen/placed_feature/*.json')), 'Keep native frequency and biome placement')

@@ -1,5 +1,5 @@
-import com.bettercontent.betterwildfruittrees.gametest.OriginalLightTrace;
-import com.bettercontent.betterwildfruittrees.gametest.nativeprobe.*;
+import com.goodcontent.wildfruittrees.gametest.OriginalLightTrace;
+import com.goodcontent.wildfruittrees.gametest.nativeprobe.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.*;
 import java.io.ByteArrayOutputStream;
@@ -33,16 +33,16 @@ public final class NativeLightTraceSelfTest {
         var output = new ByteArrayOutputStream();
         var prior = System.out;
         System.setOut(new PrintStream(output));
-        System.clearProperty("better_wild_fruit_trees.growthDiagnostics");
+        System.clearProperty("wild_fruit_trees.growthDiagnostics");
         OriginalLightTrace.begin("orange", 0);
         OriginalLightTrace.pulse(1);
         OriginalLightTrace.finish();
         check(!OriginalLightTrace.publicationActive() && !OriginalLightTrace.ownerActive() && output.size() == 0,
             "Default observation allocated/activated/emitted");
-        System.setProperty("better_wild_fruit_trees.growthDiagnostics", "false");
+        System.setProperty("wild_fruit_trees.growthDiagnostics", "false");
         OriginalLightTrace.begin("orange", 0);
         check(!OriginalLightTrace.publicationActive(), "Explicit false activated trace");
-        System.setProperty("better_wild_fruit_trees.growthDiagnostics", "true");
+        System.setProperty("wild_fruit_trees.growthDiagnostics", "true");
         try {
             OriginalLightTrace.stateCodesReady(true);
             var leaves = new LeavesLightTraceMixin() {};
@@ -154,20 +154,20 @@ public final class NativeLightTraceSelfTest {
             for (String key : new String[]{"classHashSetSha256", "nativeInputReceiptSha256", "dictDigest"}) bindings.setProperty(key,"b".repeat(64));
             bindings.setProperty("dictSchema", "unit"); bindings.setProperty("dictScope", "unit"); bindings.setProperty("dictComplete", "true");
             var events = attempt.resolve("original-events");
-            com.bettercontent.betterwildfruittrees.gametest.OrderedEvents.configure(true, events, bindings);
+            com.goodcontent.wildfruittrees.gametest.OrderedEvents.configure(true, events, bindings);
             OriginalLightTrace.begin("orange", 0); OriginalLightTrace.pulse(1);
             throwing[0] = false; int countBefore = calls[0];
             invoke(leaves, "trace$canSee", seeTypes, level, pos);
             check(calls[0] == countBefore + 1, "ordered mode forwarded twice");
             OriginalLightTrace.finish();
-            check(com.bettercontent.betterwildfruittrees.gametest.OrderedEvents.read(events.resolve("sample-0.wftord")).count() == 3, "paired query boundaries/STOP missing");
+            check(com.goodcontent.wildfruittrees.gametest.OrderedEvents.read(events.resolve("sample-0.wftord")).count() == 3, "paired query boundaries/STOP missing");
             OriginalLightTrace.begin("orange", 1); OriginalLightTrace.pulse(1); throwing[0] = true;
             try { invoke(leaves, "trace$brightness", brightTypes, level, LightLayer.SKY, pos); throw new AssertionError("missing original exception"); }
             catch (IllegalStateException caught) { check(caught == failure, "ordered redirect replaced original exception"); }
             finally { OriginalLightTrace.finish(); }
-            try { com.bettercontent.betterwildfruittrees.gametest.OrderedEvents.read(events.resolve("sample-1.wftord")); throw new AssertionError("throwing query declared complete"); }
+            try { com.goodcontent.wildfruittrees.gametest.OrderedEvents.read(events.resolve("sample-1.wftord")); throw new AssertionError("throwing query declared complete"); }
             catch (java.io.IOException incomplete) { /* dangling BEGIN is not measurement completion */ }
-            com.bettercontent.betterwildfruittrees.gametest.OrderedEvents.configure(false, events, bindings);
+            com.goodcontent.wildfruittrees.gametest.OrderedEvents.configure(false, events, bindings);
         } finally { OriginalLightTrace.finish(); System.setOut(prior); }
         System.out.println("Pure native light forwarding/result/exception/scope/bounds controls passed");
     }

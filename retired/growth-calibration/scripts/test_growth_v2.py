@@ -9,7 +9,7 @@ import uuid
 from check_growth_v2 import LEGACY, REFERENCES, validate_rows, read_rows
 
 ROOT=Path(__file__).resolve().parents[1]
-PKG=ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest'
+PKG=ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest'
 PROFILE='tcon=false:ars=false:wild=false'
 
 def synthetic():
@@ -47,7 +47,7 @@ class GrowthV2Test(unittest.TestCase):
         self.assertEqual(0,p.returncode,p.stdout+p.stderr)
         p=subprocess.run(['java','-ea','-cp',str(out),'GrowthPulseMetricsSelfTest'],capture_output=True,text=True,timeout=30)
         (out/'result.log').write_text(p.stdout+p.stderr);self.assertEqual(0,p.returncode,p.stdout+p.stderr)
-        accessor=(ROOT/'src/growthFixtureV2/java/com/bettercontent/betterwildfruittrees/gametest/growthv2/mixin/LegacyRandomSeedAccess.java').read_text()
+        accessor=(ROOT/'src/growthFixtureV2/java/com/goodcontent/wildfruittrees/gametest/growthv2/mixin/LegacyRandomSeedAccess.java').read_text()
         self.assertIn('@Accessor("seed")',accessor)
         self.assertNotIn('@Mutable',accessor);self.assertNotIn('@Invoker',accessor)
 
@@ -73,7 +73,7 @@ class GrowthV2Test(unittest.TestCase):
         out=ROOT/'build/growth-controller-controls'/str(uuid.uuid4());out.mkdir(parents=True)
         p=subprocess.run(['javac','--release','17','-d',str(out),str(PKG/'GrowthFixtureController.java'),str(PKG/'GrowthRootIsolation.java'),str(PKG/'GrowthTickingReadiness.java'),str(PKG/'GrowthOwnedResources.java'),str(ROOT/'scripts/GrowthControllerSelfTest.java')],capture_output=True,text=True,timeout=30)
         self.assertEqual(0,p.returncode,p.stdout+p.stderr)
-        p=subprocess.run(['java','-ea','-cp',str(out),'com.bettercontent.betterwildfruittrees.gametest.GrowthControllerSelfTest'],capture_output=True,text=True,timeout=30)
+        p=subprocess.run(['java','-ea','-cp',str(out),'com.goodcontent.wildfruittrees.gametest.GrowthControllerSelfTest'],capture_output=True,text=True,timeout=30)
         (out/'result.log').write_text(p.stdout+p.stderr);self.assertEqual(0,p.returncode,p.stdout+p.stderr);self.assertIn('14 controller scenarios plus root lease/forwarding and completed-LEFT identity controls PASS',p.stdout)
 
     def test_v1_registration_preserved_and_v2_native_contract_is_distinct(self):
@@ -101,18 +101,18 @@ class GrowthV2Test(unittest.TestCase):
         out=ROOT/'build/growth-registration-controls'/str(uuid.uuid4());out.mkdir(parents=True)
         source=(PKG/'GrowthRateGameTests.java').read_text().split('// VERSIONED_GROWTH_REGISTRATION_BEGIN',1)[1].split('// VERSIONED_GROWTH_REGISTRATION_END',1)[0]
         source=source.replace('@net.minecraft.gametest.framework.GameTestGenerator','')
-        package='package com.bettercontent.betterwildfruittrees.gametest;'
+        package='package com.goodcontent.wildfruittrees.gametest;'
         stubs={
             'net/minecraft/gametest/framework/GameTestHelper.java':'package net.minecraft.gametest.framework; public class GameTestHelper {public String tag;}',
             'net/minecraft/gametest/framework/TestFunction.java':'''package net.minecraft.gametest.framework; import java.util.function.Consumer; public record TestFunction(String batch,String name,String template,int ticks,long setup,boolean required,Consumer<GameTestHelper> body) {}''',
-            'com/bettercontent/betterwildfruittrees/WildFruitTrees.java':'package com.bettercontent.betterwildfruittrees; public class WildFruitTrees {public static final String MOD_ID="better_wild_fruit_trees";}',
-            'com/bettercontent/betterwildfruittrees/gametest/GrowthFixtureV2.java':package+'public class GrowthFixtureV2 {public static void start(net.minecraft.gametest.framework.GameTestHelper h){h.tag="V2";}}',
-            'com/bettercontent/betterwildfruittrees/gametest/GrowthRateGameTests.java':package+'import com.bettercontent.betterwildfruittrees.WildFruitTrees; public class GrowthRateGameTests {'+source+'public static void nativeFreshGrowthCalibration(net.minecraft.gametest.framework.GameTestHelper h){h.tag="V1";}}',
-            'com/bettercontent/betterwildfruittrees/gametest/RegistrationControl.java':package+'''public class RegistrationControl {public static void main(String[] a){
+            'com/goodcontent/wildfruittrees/WildFruitTrees.java':'package com.goodcontent.wildfruittrees; public class WildFruitTrees {public static final String MOD_ID="wild_fruit_trees";}',
+            'com/goodcontent/wildfruittrees/gametest/GrowthFixtureV2.java':package+'public class GrowthFixtureV2 {public static void start(net.minecraft.gametest.framework.GameTestHelper h){h.tag="V2";}}',
+            'com/goodcontent/wildfruittrees/gametest/GrowthRateGameTests.java':package+'import com.goodcontent.wildfruittrees.WildFruitTrees; public class GrowthRateGameTests {'+source+'public static void nativeFreshGrowthCalibration(net.minecraft.gametest.framework.GameTestHelper h){h.tag="V1";}}',
+            'com/goodcontent/wildfruittrees/gametest/RegistrationControl.java':package+'''public class RegistrationControl {public static void main(String[] a){
                 String p=GrowthFixturePlan.PREFIX;
                 for(String v:new String[]{"v1","v2"}){
                     System.setProperty(p+"growthFixtureVersion",v);var f=GrowthRateGameTests.growthCalibrationVersions();if(f.size()!=1)throw new AssertionError();var x=f.iterator().next();
-                    if(!x.name().equals("nativefreshgrowthcalibration")||!x.template().equals("better_wild_fruit_trees:growth")||!x.required()||x.setup()!=0)throw new AssertionError();
+                    if(!x.name().equals("nativefreshgrowthcalibration")||!x.template().equals("wild_fruit_trees:growth")||!x.required()||x.setup()!=0)throw new AssertionError();
                     if(x.ticks()!=(v.equals("v1")?2000:447648)||!x.batch().equals(v.equals("v1")?"defaultBatch":GrowthFixturePlan.BATCH))throw new AssertionError();
                     var h=new net.minecraft.gametest.framework.GameTestHelper();x.body().accept(h);if(!h.tag.equals(v.toUpperCase()))throw new AssertionError();
                 }
@@ -130,12 +130,12 @@ class GrowthV2Test(unittest.TestCase):
         paths += [str(PKG/name) for name in ['GrowthFixturePlan.java','GrowthFixtureController.java']]
         p=subprocess.run(['javac','--release','17','-d',str(out),*paths],capture_output=True,text=True,timeout=30)
         self.assertEqual(0,p.returncode,p.stdout+p.stderr)
-        p=subprocess.run(['java','-ea','-cp',str(out),'com.bettercontent.betterwildfruittrees.gametest.RegistrationControl'],capture_output=True,text=True,timeout=30)
+        p=subprocess.run(['java','-ea','-cp',str(out),'com.goodcontent.wildfruittrees.gametest.RegistrationControl'],capture_output=True,text=True,timeout=30)
         (out/'result.log').write_text(p.stdout+p.stderr);self.assertEqual(0,p.returncode,p.stdout+p.stderr)
 
     def test_required_isolation_refmap_and_source_set_negatives(self):
         from check_growth_fixture_sdk import check_refmap, ROOTY, CHUNK, DESC
-        prefix='com/bettercontent/betterwildfruittrees/gametest/growthv2/mixin/'
+        prefix='com/goodcontent/wildfruittrees/gametest/growthv2/mixin/'
         mappings={prefix+'RootRandomTickIsolationMixin':{'randomTick'+DESC:'L'+ROOTY+';m_213898_'+DESC},
                   prefix+'TickingHolderAccess':{'getVisibleChunkIfPresent':'m_140327_(J)Lnet/minecraft/server/level/ChunkHolder;'},
                   prefix+'LegacyRandomSeedAccess':{'seed':'f_188575_:Ljava/util/concurrent/atomic/AtomicLong;'}}
@@ -150,10 +150,10 @@ class GrowthV2Test(unittest.TestCase):
         block=build.split('sourceSets.create("growthFixtureV2") {',1)[1].split('} else null',1)[0]
         self.assertIn('runtimeClasspath += sourceSets.main.get().output + sourceSets.main.get().runtimeClasspath',block)
         self.assertNotIn('runtimeClasspath += sourceSets.main.get().compileClasspath',block)
-        config=__import__('json').loads((ROOT/'src/growthFixtureV2/resources/better_wild_fruit_trees.growth-v2.mixins.json').read_text())
+        config=__import__('json').loads((ROOT/'src/growthFixtureV2/resources/wild_fruit_trees.growth-v2.mixins.json').read_text())
         self.assertTrue(config['required']);self.assertEqual(1,config['injectors']['defaultRequire'])
         self.assertEqual({'RootRandomTickIsolationMixin','TickingHolderAccess','LegacyRandomSeedAccess'},set(config['mixins']))
-        self.assertNotIn('config("better_wild_fruit_trees.growth-v2.mixins.json")',build)
+        self.assertNotIn('config("wild_fruit_trees.growth-v2.mixins.json")',build)
         self.assertIn('if (growthFixtureVersion == "v2") sourceSets.create("growthFixtureV2")',build)
 
     def test_receipt_complete_positive_and_fail_closed_negatives(self):

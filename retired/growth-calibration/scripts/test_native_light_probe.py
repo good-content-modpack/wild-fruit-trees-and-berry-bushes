@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class OriginalLightProbeTest(unittest.TestCase):
     def test_only_observation_statements_added_to_original_fixture(self):
-        path = ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/GrowthRateGameTests.java'
+        path = ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/GrowthRateGameTests.java'
         source = path.read_text()
         # Reviewed V2 registration/control-input migration ONLY. Restore the exact V1 declaration
         # before the original whole-file oracle; the measured V1 body remains untouched.
@@ -37,7 +37,7 @@ class OriginalLightProbeTest(unittest.TestCase):
                          hashlib.sha256(stripped.encode()).hexdigest())
 
     def test_native_only_required_configuration_and_no_gameplay_queries(self):
-        config_name = 'better_wild_fruit_trees.native-light.mixins.json'
+        config_name = 'wild_fruit_trees.native-light.mixins.json'
         config = json.loads((ROOT/'src/nativeProbe/resources'/config_name).read_text())
         self.assertIs(True, config['required'])
         self.assertEqual(1, config['injectors']['defaultRequire'])
@@ -48,7 +48,7 @@ class OriginalLightProbeTest(unittest.TestCase):
         diagnostic_block = native_run.split('if (growthDiagnosticsEnabled) {', 1)[1].split('\n            }', 1)[0]
         self.assertIn('source(nativeProbe)', diagnostic_block)
         self.assertIn('args("--mixin.config", "'+config_name+'")', diagnostic_block)
-        self.assertIn('property("better_wild_fruit_trees.growthDiagnostics", "true")', diagnostic_block)
+        self.assertIn('property("wild_fruit_trees.growthDiagnostics", "true")', diagnostic_block)
         self.assertIn('growthDiagnosticsValue == null || growthDiagnosticsValue in setOf("true", "false")', build)
         self.assertIn('growthDiagnosticsValue != "false" || (!originalEventTrace && !lightQueueProofEnabled)', build)
         expression = build.split('val growthDiagnosticsEnabled = ', 1)[1].splitlines()[0].replace('||', 'or')
@@ -59,17 +59,17 @@ class OriginalLightProbeTest(unittest.TestCase):
                 if manual in (None, 'false') and not ordered and not queue:self.assertFalse(effective)
         self.assertIn('if (native && growthDiagnosticsEnabled) expectedSources.add(nativeProbe)', build)
         self.assertIn('run.allSources.toSet() == expectedSources', build)
-        self.assertIn('run.mods.getByName("better_wild_fruit_trees").sources.toSet() == expectedSources', build)
+        self.assertIn('run.mods.getByName("wild_fruit_trees").sources.toSet() == expectedSources', build)
         self.assertIn('val diagnosticArgs = if (growthDiagnosticsEnabled)', build)
         self.assertIn('receipt.setProperty("growthDiagnostics", growthDiagnosticsEnabled.toString())', build)
         self.assertEqual(1, build.count('source(nativeProbe)'))
         self.assertNotIn('config("'+config_name+'")', build)
         self.assertIn('"**/*native-light*"', build)
         self.assertFalse((ROOT/'src/main/resources'/config_name).exists())
-        ledger = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OriginalLightTrace.java').read_text()
-        self.assertLess(ledger.index('if (!Boolean.getBoolean("better_wild_fruit_trees.growthDiagnostics")) return;'), ledger.index('Session s = new Session(sample);'))
-        witness = (ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/LegacyGrowthWitness.java').read_text()
-        self.assertIn('return Boolean.getBoolean("better_wild_fruit_trees.growthDiagnostics")', witness)
+        ledger = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OriginalLightTrace.java').read_text()
+        self.assertLess(ledger.index('if (!Boolean.getBoolean("wild_fruit_trees.growthDiagnostics")) return;'), ledger.index('Session s = new Session(sample);'))
+        witness = (ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/LegacyGrowthWitness.java').read_text()
+        self.assertIn('return Boolean.getBoolean("wild_fruit_trees.growthDiagnostics")', witness)
         for method, query in (('static void sample(', 'h.getLevel()'), ('public static void joined(', 'event.getLevel()'), ('public static void left(', 'event.getLevel()')):
             body = witness.split(method, 1)[1]
             self.assertLess(body.index('if (!enabled()) return;'), body.index(query))
@@ -80,7 +80,7 @@ class OriginalLightProbeTest(unittest.TestCase):
         for forbidden in ('System.out', 'getBlockState(', 'setBlock(', 'getChunk(', 'getBrightness(', 'getLightValue(',
                           'nextInt(', 'nextFloat(', 'setSeed(', 'synchronized', '.join(', '.wait(', '.sleep(', 'ThreadLocal', 'Map<'):
             self.assertNotIn(forbidden, before_print)
-        adapter = (ROOT/'src/nativeProbe/java/com/bettercontent/betterwildfruittrees/gametest/NativeStateCodes.java').read_text()
+        adapter = (ROOT/'src/nativeProbe/java/com/goodcontent/wildfruittrees/gametest/NativeStateCodes.java').read_text()
         self.assertIn('@SubscribeEvent\n    public static void starting(ServerStartingEvent ignored)', adapter)
         self.assertIn('new StateCodebook.Builder<BlockState>(131072)', adapter)
         self.assertLess(adapter.index('if (!selected(name)) continue;'), adapter.index('block.getStateDefinition().getPossibleStates()'))

@@ -7,7 +7,7 @@ import sys
 import zipfile
 from coconut_mapping import MIXIN as COCONUT_MIXIN, check_mapping as check_coconut_mapping, class_info
 
-REFMAP = "better_wild_fruit_trees.refmap.json"
+REFMAP = "wild_fruit_trees.refmap.json"
 INVENTORY = json.loads(Path(__file__).with_name('native_required_tests.json').read_text())
 REQUIRED_NATIVE_TESTS = INVENTORY['required_tests']
 assert INVENTORY['schema'] == 'bc.wft_native_inventory.v2'
@@ -146,22 +146,22 @@ def check_jar(archive):
     assert not any("/gametest/" in name or name.startswith("gameteststructures/") or "native-light" in name or "original-events" in name or name.endswith(".wftord") or "light-queue-proof" in name or name.endswith(".wftq") or "growth-v2" in name for name in names), "Shipping test fixture"
     assert not any(name.startswith(("slimeknights/", "com/ferreusveritas/dynamictreesplus/", "xueluoanping/dtnatures_spirit/",
                                     "net/hibiscus/naturespirit/", "org/violetmoon/")) for name in names), "Bundling optional upstream implementation"
-    assert "com/bettercontent/betterwildfruittrees/compat/TConstructAxes.class" in names, "Missing optional typed tier adapter"
+    assert "com/goodcontent/wildfruittrees/compat/TConstructAxes.class" in names, "Missing optional typed tier adapter"
     manifest = archive.read("META-INF/MANIFEST.MF").decode()
-    assert "MixinConfigs: better_wild_fruit_trees.mixins.json" in manifest, "Missing Mixin manifest"
+    assert "MixinConfigs: wild_fruit_trees.mixins.json" in manifest, "Missing Mixin manifest"
     refmap = json.loads(archive.read(REFMAP))
     for name in ("FruitBlockMixin", "StaffMixin", "RecipeManagerMixin", "RootRemovalMixin", "CoconutFoodBlockMixin"):
         assert any(key.endswith("/" + name) and mapping for key, mapping in refmap["mappings"].items()), "Missing mapped target: " + name
     check_coconut_mapping(refmap, class_info(archive.read(COCONUT_MIXIN + '.class')))
-    config = json.loads(archive.read("better_wild_fruit_trees.mixins.json"))
+    config = json.loads(archive.read("wild_fruit_trees.mixins.json"))
     assert config["required"] and config["injectors"]["defaultRequire"] == 1, "Fail-open injection policy"
-    plugin = "com.bettercontent.betterwildfruittrees.compat.AddonMixins"
+    plugin = "com.goodcontent.wildfruittrees.compat.AddonMixins"
     assert config.get("plugin") == plugin and plugin.replace(".", "/") + ".class" in names, "Missing optional-addon mixin gating"
     required = {"MegaSubstanceMixin", "RootRemovalMixin", "StaticSpeciesSelectorMixin", "CactusFruitGenFeatureMixin",
                 "PalmFruitGenFeatureMixin", "CactusHardnessMixin", "CoconutFoodBlockMixin", "CoconutReplacementMixin", "PodBlockMixin"}
     assert required.issubset(config["mixins"]), "Missing optional tree native path"
     for helper in ("RootLedger", "LedgerNetwork", "RareResources"):
-        assert "com/bettercontent/betterwildfruittrees/compat/" + helper + ".class" in names, "Missing optional tree helper " + helper
+        assert "com/goodcontent/wildfruittrees/compat/" + helper + ".class" in names, "Missing optional tree helper " + helper
     for name in config["mixins"]:
         assert config["package"].replace(".", "/") + "/" + name + ".class" in names, "Missing Mixin class"
 

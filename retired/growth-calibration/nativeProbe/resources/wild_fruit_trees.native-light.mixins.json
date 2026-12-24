@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.goodcontent.wildfruittrees.gametest.nativeprobe",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "wild_fruit_trees.native-light.refmap.json",
+  "mixins": ["LeavesLightTraceMixin", "SkyStorageTraceMixin", "LightPublicationTraceMixin", "ChunkWriteTraceMixin"],
+  "injectors": {"defaultRequire": 1}
+}

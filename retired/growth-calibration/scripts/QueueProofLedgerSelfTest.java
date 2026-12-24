@@ -1,4 +1,4 @@
-import com.bettercontent.betterwildfruittrees.gametest.queueproof.QueueProofLedger;
+import com.goodcontent.wildfruittrees.gametest.queueproof.QueueProofLedger;
 import java.nio.file.*;
 import java.util.*;
 import java.io.*;

@@ -1,6 +1,6 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
-import com.bettercontent.betterwildfruittrees.WildFruitTrees;
+import com.goodcontent.wildfruittrees.WildFruitTrees;
 import com.ferreusveritas.dynamictrees.entity.FallingTreeEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -26,10 +26,10 @@ public final class CalibrationBirths {
     private CalibrationBirths() {}
     private static int scopeRoot() {
         if (!Boolean.getBoolean("forge.gameTestServer")
-                || !Boolean.getBoolean("better_wild_fruit_trees.fixture.wild_addons")) return Integer.MIN_VALUE;
+                || !Boolean.getBoolean("wild_fruit_trees.fixture.wild_addons")) return Integer.MIN_VALUE;
         String namespace = System.getProperty("forge.enabledGameTestNamespaces", "");
         if (namespace.equals("better_wild_fruit_calibration")) return 48;
-        if (namespace.equals("better_wild_fruit_trees")) return -160;
+        if (namespace.equals("wild_fruit_trees")) return -160;
         return Integer.MIN_VALUE;
     }
     private static boolean relevant(ServerLevel level) {

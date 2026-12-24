@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 /** Exact v2 manual-pulse root lease. No Minecraft API, no waits, no leaf/global suppression. */
 public final class GrowthRootIsolation {

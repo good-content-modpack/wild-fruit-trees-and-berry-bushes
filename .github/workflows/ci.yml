@@ -17,6 +17,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: better-wild-fruit-trees
-          path: build/libs/better-wild-fruit-trees-*.jar
+          name: dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes
+          path: build/libs/dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes-*.jar
           retention-days: 7

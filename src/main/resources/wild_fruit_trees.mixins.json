@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.goodcontent.wildfruittrees.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.goodcontent.wildfruittrees.compat.AddonMixins",
+  "refmap": "wild_fruit_trees.refmap.json",
+  "mixins": ["SpeciesMixin", "MegaSubstanceMixin", "RootRemovalMixin", "StaticSpeciesSelectorMixin", "CactusFruitGenFeatureMixin", "CactusHardnessMixin", "PalmFruitGenFeatureMixin", "CoconutFoodBlockMixin", "CoconutReplacementMixin", "PodBlockMixin", "GrowSignalMixin", "FruitBlockMixin", "FruitGenFeatureMixin", "FruitSpeciesSelectorMixin", "RootBudgetLoadMixin", "RootPersistenceMixin", "SeedMixin", "TransformMixin", "StaffMixin", "BranchHardnessMixin", "RecipeManagerMixin", "BushStateMixin", "BushPlantingMixin", "PineappleHarvestMixin", "RiverTreeDecoratorMixin", "DesolateSoilMixin"],
+  "injectors": {"defaultRequire": 1}
+}

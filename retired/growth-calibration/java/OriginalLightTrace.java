@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -21,7 +21,7 @@ public final class OriginalLightTrace {
     public static boolean publicationActive() { return active != null; }
 
     public static void begin(String fruit, int sample) {
-        if (!Boolean.getBoolean("better_wild_fruit_trees.growthDiagnostics")) return;
+        if (!Boolean.getBoolean("wild_fruit_trees.growthDiagnostics")) return;
         // Default/orange-v1 remains the original eight orange samples. Explicit kiwi-v1
         // observes only its eight original samples; no fixture/body or native hook changes.
         if (fruit.equals(OriginalTraceProfile.species()) && sample >= 0 && sample < 8) {

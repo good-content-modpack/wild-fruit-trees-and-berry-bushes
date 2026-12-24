@@ -1,4 +1,4 @@
-package com.bettercontent.betterwildfruittrees.gametest;
+package com.goodcontent.wildfruittrees.gametest;
 
 /** Ordered, synchronous fixture-owned cleanup. No ticks, waits, foreign disposal or failure swallowing. */
 public final class GrowthPlotCleanup {

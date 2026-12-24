@@ -10,7 +10,7 @@ import zipfile
 from coconut_mapping import class_info
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = 'com/bettercontent/betterwildfruittrees/gametest/nativeprobe/'
+PACKAGE = 'com/goodcontent/wildfruittrees/gametest/nativeprobe/'
 FORGE_SHA = '86ce0a0aa09201b566430dfec17f7a03fd2acbd16e04b17992b6ad5e78df4b0f'
 DT_SHA = 'ca21e8d1796bdd66b4fad163822761492262354181788b31783497b0ae322315'
 LEVEL = 'net/minecraft/world/level/'
@@ -122,16 +122,16 @@ def check_reserved_classes(infos, config):
 
 
 def check_reserved_namespace(classes=None):
-    config = json.loads((ROOT/'src/nativeProbe/resources/better_wild_fruit_trees.native-light.mixins.json').read_text())
+    config = json.loads((ROOT/'src/nativeProbe/resources/wild_fruit_trees.native-light.mixins.json').read_text())
     check_reserved_sources({path: path.read_text() for path in (ROOT/'src').rglob('*.java')}, config)
     if classes is not None:
         check_reserved_classes([class_info(path.read_bytes()) for path in Path(classes).rglob('*.class')], config)
 
 
 def check_codebook_subscriber(classes):
-    info = class_info((Path(classes)/'com/bettercontent/betterwildfruittrees/gametest/NativeStateCodes.class').read_bytes())
+    info = class_info((Path(classes)/'com/goodcontent/wildfruittrees/gametest/NativeStateCodes.class').read_bytes())
     subscriber = info['annotations'].get('Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;', {})
-    assert subscriber.get('modid') == 'better_wild_fruit_trees' and subscriber.get('bus', (None, None))[1] == 'FORGE', 'Missing native-only codebook Forge subscriber'
+    assert subscriber.get('modid') == 'wild_fruit_trees' and subscriber.get('bus', (None, None))[1] == 'FORGE', 'Missing native-only codebook Forge subscriber'
     assert any(name == 'starting' and descriptor == '(Lnet/minecraftforge/event/server/ServerStartingEvent;)V'
                and access & 9 == 9 and 'Lnet/minecraftforge/eventbus/api/SubscribeEvent;' in annotations
                for name, descriptor, access, annotations in info['methods']), 'Missing startup-only codebook event handler'
@@ -195,7 +195,7 @@ def controls(processor=None):
         write('org.spongepowered.asm.mixin.injection.callback.CallbackInfo', 'public class CallbackInfo {}')
         write('org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable', 'public class CallbackInfoReturnable<T> extends CallbackInfo {private final T value; public CallbackInfoReturnable(String name, boolean cancellable, T v){value=v;} public T getReturnValue(){ return value; } }')
     sources += sorted((ROOT/'src/nativeProbe/java').rglob('*.java'))
-    sources += [ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OriginalTraceProfile.java', ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OriginalLightTrace.java', ROOT/'src/main/java/com/bettercontent/betterwildfruittrees/gametest/OrderedEvents.java', ROOT/'scripts/NativeLightTraceSelfTest.java', ROOT/'scripts/StateCodebookSelfTest.java', ROOT/'scripts/KiwiStateSelectionSelfTest.java']
+    sources += [ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OriginalTraceProfile.java', ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OriginalLightTrace.java', ROOT/'src/main/java/com/goodcontent/wildfruittrees/gametest/OrderedEvents.java', ROOT/'scripts/NativeLightTraceSelfTest.java', ROOT/'scripts/StateCodebookSelfTest.java', ROOT/'scripts/KiwiStateSelectionSelfTest.java']
     classes = out/'classes'
     classes.mkdir()
     command = ['javac', '--release', '17', '-d', str(classes)]
@@ -213,7 +213,7 @@ def controls(processor=None):
     check_reserved_namespace(classes)
     check_codebook_subscriber(classes)
     runtime = str(classes) + (':'+str(processor) if processor else '')
-    for name in ('NativeLightTraceSelfTest', 'com.bettercontent.betterwildfruittrees.gametest.StateCodebookSelfTest', 'com.bettercontent.betterwildfruittrees.gametest.KiwiStateSelectionSelfTest'):
+    for name in ('NativeLightTraceSelfTest', 'com.goodcontent.wildfruittrees.gametest.StateCodebookSelfTest', 'com.goodcontent.wildfruittrees.gametest.KiwiStateSelectionSelfTest'):
         result = subprocess.run(['java', '-cp', runtime, name, str(out)], capture_output=True, text=True, timeout=15)
         (out/(name.rsplit('.', 1)[-1]+'.log')).write_text(result.stdout+result.stderr)
         assert result.returncode == 0, result.stderr

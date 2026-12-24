@@ -1,4 +1,4 @@
-import com.bettercontent.betterwildfruittrees.gametest.GrowthPulseMetrics;
+import com.goodcontent.wildfruittrees.gametest.GrowthPulseMetrics;
 
 /** Controlled already-evaluated arguments/results and core-state witness accounting only. */
 public final class GrowthPulseMetricsSelfTest {

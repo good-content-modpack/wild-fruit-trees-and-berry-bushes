@@ -33,20 +33,20 @@ gradle.projectsEvaluated {
         '--fml.forgeVersion','47.4.13','--fml.mcVersion','1.20.1','--fml.forgeGroup',
         'net.minecraftforge','--fml.mcpVersion','20230612.114412']
     if (run.properties['forge.enabledGameTestNamespaces']?.toString() != 'better_wild_fruit_calibration' ||
-            run.properties['better_wild_fruit_trees.calibration.forms']?.toString() != profile ||
+            run.properties['wild_fruit_trees.calibration.forms']?.toString() != profile ||
             run.main?.toString() != 'cpw.mods.bootstraplauncher.BootstrapLauncher' ||
-            effectiveArgs != pinnedSdkArgs + ['--nogui','--mixin.config','better_wild_fruit_trees.mixins.json']) {
+            effectiveArgs != pinnedSdkArgs + ['--nogui','--mixin.config','wild_fruit_trees.mixins.json']) {
         def failure = [phase:'ACTUAL_SAME_INVOCATION_PROJECTS_EVALUATED_MODEL_MISMATCH',
             actualRunConfigDirectory:directory.absolutePath, actualRunProperties:run.properties,
             actualArgs:effectiveArgs, actualMain:run.main, expectedPinnedSdkArgs:pinnedSdkArgs, expectedAuthoredArgs:['--nogui'],
-            expectedExistingMixinArgs:['--mixin.config','better_wild_fruit_trees.mixins.json'],
+            expectedExistingMixinArgs:['--mixin.config','wild_fruit_trees.mixins.json'],
             acceptance:'NONE; failed observer/model assertion, not Native execution or reconstructed proof']
         Files.write(new File(registered.receiptDirectory.toString(),'ACTUAL_MODEL_MISMATCH.json').toPath(),
             (JsonOutput.prettyPrint(JsonOutput.toJson(failure))+'\n').getBytes('UTF-8'),StandardOpenOption.CREATE_NEW)
         throw new GradleException('Actual native namespace/profile/effective SDK+authored args mismatch; actual values retained')
     }
     ['tconstruct','ars_nouveau','wild_addons'].each { key ->
-        if (run.properties['better_wild_fruit_trees.fixture.'+key] != 'true')
+        if (run.properties['wild_fruit_trees.fixture.'+key] != 'true')
             throw new GradleException('Finite present-addon fixture graph disabled: '+key)
     }
     if (System.getenv('BC_CUSTOM_MOD_JAR_DIR')) throw new GradleException('Custom provider override forbidden')
@@ -83,13 +83,13 @@ gradle.projectsEvaluated {
             if (++argumentProviderEvaluations > 8)
                 throw new GradleException('Bounded execution observer evaluated excessively')
             def engineArgs = nativeTask.args.collect { it.toString() }
-            if (engineArgs != pinnedSdkArgs + ['--nogui','--mixin.config','better_wild_fruit_trees.mixins.json'] ||
+            if (engineArgs != pinnedSdkArgs + ['--nogui','--mixin.config','wild_fruit_trees.mixins.json'] ||
                     nativeTask.mainClass.orNull != 'cpw.mods.bootstraplauncher.BootstrapLauncher' ||
                     nativeTask.workingDir.canonicalFile != directory) {
                 def failure = [phase:'ACTUAL_SAME_INVOCATION_BEFORE_ENGINE_MODEL_MISMATCH', actualArgs:engineArgs,
                     actualMain:nativeTask.mainClass.orNull, actualWorkingDirectory:nativeTask.workingDir.absolutePath,
                     expectedPinnedSdkArgs:pinnedSdkArgs, expectedAuthoredArgs:['--nogui'],
-                    expectedExistingMixinArgs:['--mixin.config','better_wild_fruit_trees.mixins.json'], acceptance:'NONE']
+                    expectedExistingMixinArgs:['--mixin.config','wild_fruit_trees.mixins.json'], acceptance:'NONE']
                 Files.write(new File(registered.receiptDirectory.toString(),'ACTUAL_ENGINE_MODEL_MISMATCH.json').toPath(),
                     (JsonOutput.prettyPrint(JsonOutput.toJson(failure))+'\n').getBytes('UTF-8'),StandardOpenOption.CREATE_NEW)
                 throw new GradleException('Actual engine SDK+authored args/main/working-directory mismatch; actual values retained')

@@ -16,9 +16,9 @@ val retiredGrowthProperties = setOf("optionalGrowthCalibration", "optionalGrowth
 require(retiredGrowthProperties.none { project.hasProperty(it) }) {
     "RETIRED: adult-size/manual-growth-pulse calibration and associated diagnostics"
 }
-group = "com.bettercontent"
+group = "com.goodcontent"
 version = property("mod_version") as String
-base { archivesName.set("better-wild-fruit-trees") }
+base { archivesName.set("dynamic-trees-and-fruits-delight-wild-fruit-trees-and-berry-bushes") }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }
 val nativeAttempts = project.file("run-gametest/attempts").toPath()
 require(!Files.isSymbolicLink(nativeAttempts) && !Files.isSymbolicLink(nativeAttempts.parent)) { "Native attempt ancestry must not be a symlink" }
@@ -38,16 +38,16 @@ minecraft {
             property("forge.logging.console.level", "info")
             property("mixin.env.remapRefMap", "true")
             property("mixin.env.refMapRemappingFile", "${projectDir}/build/createSrgToMcp/output.srg")
-            mods { create("better_wild_fruit_trees") { source(sourceSets.main.get()) } }
+            mods { create("wild_fruit_trees") { source(sourceSets.main.get()) } }
         }
         create("client")
         create("server") { arg("--nogui") }
         create("gameTestServer") {
             workingDirectory(nativeAttempt)
-            property("forge.enabledGameTestNamespaces", "better_wild_fruit_trees")
-            property("better_wild_fruit_trees.fixture.tconstruct", (!project.hasProperty("withoutTConFixture")).toString())
-            property("better_wild_fruit_trees.fixture.ars_nouveau", (!project.hasProperty("withoutArsFixture")).toString())
-            property("better_wild_fruit_trees.fixture.wild_addons", (!project.hasProperty("withoutWildAddonsFixture")).toString())
+            property("forge.enabledGameTestNamespaces", "wild_fruit_trees")
+            property("wild_fruit_trees.fixture.tconstruct", (!project.hasProperty("withoutTConFixture")).toString())
+            property("wild_fruit_trees.fixture.ars_nouveau", (!project.hasProperty("withoutArsFixture")).toString())
+            property("wild_fruit_trees.fixture.wild_addons", (!project.hasProperty("withoutWildAddonsFixture")).toString())
             arg("--nogui")
         }
     }
@@ -93,8 +93,8 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
 }
 mixin {
-    add(sourceSets.main.get(), "better_wild_fruit_trees.refmap.json")
-    config("better_wild_fruit_trees.mixins.json")
+    add(sourceSets.main.get(), "wild_fruit_trees.refmap.json")
+    config("wild_fruit_trees.mixins.json")
 }
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
@@ -105,13 +105,13 @@ val prepareMixinResources by tasks.registering(Copy::class) {
     dependsOn("compileJava")
     from(layout.buildDirectory.file("tmp/compileJava/compileJava-refmap.json"))
     into(layout.buildDirectory.dir("generated/mixinResources"))
-    rename { "better_wild_fruit_trees.refmap.json" }
+    rename { "wild_fruit_trees.refmap.json" }
 }
 sourceSets.main { resources.srcDir(prepareMixinResources) }
 tasks.test { useJUnitPlatform() }
 tasks.named<Jar>("jar") {
-    exclude("com/bettercontent/betterwildfruittrees/gametest/**", "gameteststructures/**", "**/*native-light*", "**/*original-events*", "**/*.wftord", "**/*light-queue-proof*", "**/*.wftq", "**/*growth-v2*")
-    filesMatching("better_wild_fruit_trees.refmap.json") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+    exclude("com/goodcontent/wildfruittrees/gametest/**", "gameteststructures/**", "**/*native-light*", "**/*original-events*", "**/*.wftord", "**/*light-queue-proof*", "**/*.wftq", "**/*growth-v2*")
+    filesMatching("wild_fruit_trees.refmap.json") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
     manifest { attributes("Implementation-Version" to project.version) }
     finalizedBy("reobfJar")
 }
@@ -166,31 +166,31 @@ val verifyNativeRunConfigGuard by tasks.registering {
                     timing.output.classesDirs.files.intersect(sourceSets.main.get().output.classesDirs.files).isEmpty()) { "Native timing source isolation drift" }
                 expectedSources.add(timing)
             }
-            check(run.allSources.toSet() == expectedSources && run.mods.getByName("better_wild_fruit_trees").sources.toSet() == expectedSources) { "Native/ordinary classpath drift" }
-            check(run.properties.keys.none { key -> retiredGrowthProperties.any { key == "better_wild_fruit_trees.$it" } || key == "better_wild_fruit_trees.calibration.forms" }) { "Retired calibration property injected" }
+            check(run.allSources.toSet() == expectedSources && run.mods.getByName("wild_fruit_trees").sources.toSet() == expectedSources) { "Native/ordinary classpath drift" }
+            check(run.properties.keys.none { key -> retiredGrowthProperties.any { key == "wild_fruit_trees.$it" } || key == "wild_fruit_trees.calibration.forms" }) { "Retired calibration property injected" }
             if (native) {
                 check(file(run.workingDirectory).canonicalFile == nativeAttempt.canonicalFile) { "Native directory drift" }
-                check(run.properties["forge.enabledGameTestNamespaces"] == "better_wild_fruit_trees") { "Native namespace drift" }
+                check(run.properties["forge.enabledGameTestNamespaces"] == "wild_fruit_trees") { "Native namespace drift" }
                 val pinnedSdkArgs = listOf("--launchTarget", "forgegametestserveruserdev", "--gameDir", ".",
                     "--fml.forgeVersion", "47.4.13", "--fml.mcVersion", "1.20.1", "--fml.forgeGroup",
                     "net.minecraftforge", "--fml.mcpVersion", "20230612.114412")
                 val expectedArgs = pinnedSdkArgs + listOf("--nogui") +
                     (if (nativeTimingEnabled) listOf("--mixin.config", "bc_native_timing.mixins.json") else emptyList()) +
-                    listOf("--mixin.config", "better_wild_fruit_trees.mixins.json")
+                    listOf("--mixin.config", "wild_fruit_trees.mixins.json")
                 check(run.args.map { it.toString() } == expectedArgs) { "Native effective SDK/authored args override: ${run.args}" }
                 check(!nativeAttempt.resolve("world").exists() && !nativeAttempt.resolve("server.properties").exists()) { "Native input existed before own prepare" }
                 val receipt = Properties()
                 receipt.setProperty("phase", "BEFORE_OWN_PREPARE_OR_ENGINE")
                 receipt.setProperty("attempt", nativeAttemptId)
                 receipt.setProperty("actualRunConfigDirectory", file(run.workingDirectory).canonicalPath)
-                receipt.setProperty("actualNamespace", "better_wild_fruit_trees")
+                receipt.setProperty("actualNamespace", "wild_fruit_trees")
                 receipt.setProperty("actualArgs", run.args.joinToString(" "))
                 receipt.setProperty("profile", "functional25-calibration-retired-v1")
                 receipt.setProperty("worldAbsent", "true")
                 receipt.setProperty("propertiesAbsent", "true")
                 receipt.setProperty("customProviderBindingConsumed", "false")
                 listOf("tconstruct", "ars_nouveau", "wild_addons").forEach { name ->
-                    receipt.setProperty("actualFixture.$name", run.properties["better_wild_fruit_trees.fixture.$name"].toString())
+                    receipt.setProperty("actualFixture.$name", run.properties["wild_fruit_trees.fixture.$name"].toString())
                 }
                 Files.newBufferedWriter(nativeAttempt.resolve("before-own-prepare.properties").toPath(), StandardOpenOption.CREATE_NEW).use {
                     receipt.store(it, "Actual functional native RunConfig; calibration retired, not an acceptance verdict")
